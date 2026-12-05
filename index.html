@@ -951,48 +951,32 @@
       const DEFAULT_GS_URL = 'https://script.google.com/macros/s/AKfycbwB7ukRDDTd7Mm25Na-8iJot1gEsZ-1aNBoflSki4kdv1p8Z5UbB_HbCtlherE9bWCl/exec';
 
       const DEFAULT_COMPANY = {
-        unitId: 'BE-NAVSARI',
-        name: 'Buildtech Enterprises',
-        address: 'Block No 636/1, Near Vallabh Nagar,\nVill Khadsupa, Tal. Dist. Navsari',
-        msme: 'UDYAM-GJ-16-0023154',
-        gstin: '24AAHFB9239K1Z6',
-        pan: 'AAHFB9239K',
+        unitId: 'UNIT-1',
+        name: 'Company Name',
+        address: 'Company Address',
+        msme: '',
+        gstin: '',
+        pan: '',
         state: 'Gujarat',
         code: '24',
-        email: 'buildtechenterprises@gmail.com',
-        bankHolder: 'Buildtech Enterprises',
-        bankName: 'Prime Co Op Bank Ltd',
-        bankAc: '10073504000068',
-        bankIfsc: 'Navsari & PMEC0100708',
-        jurisdiction: 'SUBJECT TO NAVSARI JURISDICTION'
+        email: '',
+        bankHolder: '',
+        bankName: '',
+        bankAc: '',
+        bankIfsc: '',
+        jurisdiction: 'SUBJECT TO LOCAL JURISDICTION'
       };
 
-      const DEFAULT_CLIENTS = [
-        {
-          id: 'CL-001',
-          name: 'THE SUPA VIBHAG EDUCATION SOCIETY',
-          address: 'AT KHADSUPA, NAVSARI',
-          state: 'Gujarat',
-          code: '24',
-          gstin: '',
-          destination: 'KHADSUPA',
-          paymentTerms: ''
-        }
-      ];
+      const DEFAULT_CLIENTS = [];
 
-      const DEFAULT_PRODUCTS = [
-        { id: 'PRD-001', title: 'CONCRETE PAVER BLOCKS', sub: '60 MM ZIGZAG', hsn: '6810', unit: 'Sq.Ft.', rate: 33.90, gst: 18 },
-        { id: 'PRD-002', title: 'CONCRETE PAVER BLOCKS', sub: '60MM 8*8, 4*4', hsn: '6810', unit: 'Sq.Ft.', rate: 33.90, gst: 18 },
-        { id: 'PRD-003', title: 'CONCRETE PAVER BLOCKS', sub: '80 MM ZIGZAG', hsn: '6810', unit: 'Sq.Ft.', rate: 42.00, gst: 18 },
-        { id: 'PRD-004', title: 'CONCRETE KERB STONES', sub: 'STANDARD KERB STONE', hsn: '6810', unit: 'R.Ft.', rate: 0, gst: 18 }
-      ];
+      const DEFAULT_PRODUCTS = [];
 
       const SAMPLE_INVOICE = {
-        id: 'INV-102-26-27',
+        id: 'DOC-' + Date.now(),
         docType: 'Tax Invoice',
-        gstMode: 'intra-excl',
-        invNo: '102/26-27',
-        date: '2026-12-04',
+        gstMode: 'intra-excl-18',
+        invNo: '',
+        date: new Date().toISOString().slice(0, 10),
         status: 'Issued',
         deliveryNote: '',
         paymentTerms: '',
@@ -1003,16 +987,16 @@
         dispDocNo: '',
         delNoteDate: '',
         dispThrough: '',
-        destination: 'KHADSUPA',
+        destination: '',
         termsOfDelivery: '',
-        buyerName: 'THE SUPA VIBHAG EDUCATION SOCIETY',
-        buyerAddr: 'AT KHADSUPA, NAVSARI',
+        buyerName: '',
+        buyerAddr: '',
         buyerState: 'Gujarat',
         buyerCode: '24',
         buyerGstin: '',
         sameAsBuyer: true,
-        consName: 'THE SUPA VIBHAG EDUCATION SOCIETY',
-        consAddr: 'AT KHADSUPA, NAVSARI',
+        consName: '',
+        consAddr: '',
         consState: 'Gujarat',
         consCode: '24',
         consGstin: '',
@@ -1020,14 +1004,12 @@
         items: [
           {
             pkgs: '',
-            title: 'CONCRETE PAVER BLOCKS',
-            sub: '60 MM ZIGZAG 350 SQF\n60MM 8*8,4*4 1850 SQF',
+            title: '',
+            sub: '',
             hsn: '6810',
-            qty: 2200,
+            qty: 0,
             unit: 'Sq.Ft.',
-            rate: 33.898305,
-            displayRate: 33.90,
-            manualAmount: 74576.27,
+            rate: 0,
             gstRate: 18
           }
         ]
@@ -1184,7 +1166,7 @@ function sheetToObjects(sheet) {
         company: Object.assign({}, DEFAULT_COMPANY),
         clients: DEFAULT_CLIENTS.slice(),
         products: DEFAULT_PRODUCTS.slice(),
-        register: [JSON.parse(JSON.stringify(SAMPLE_INVOICE))],
+        register: [],
         current: JSON.parse(JSON.stringify(SAMPLE_INVOICE)),
         gsUrl: DEFAULT_GS_URL,
         gsKey: ''
@@ -2600,12 +2582,12 @@ function sheetToObjects(sheet) {
             const { blob, fileName } = await generatePdfBlob();
             const file = new File([blob], fileName, { type: 'application/pdf' });
             const doc = state.current;
-            const shareTitle = `${doc.docType} ${doc.invNo} - ${doc.buyerName || 'Buildtech Enterprises'}`;
+            const shareTitle = `${doc.docType} ${doc.invNo} - ${doc.buyerName || state.company.name || 'Invoice'}`;
             if (navigator.canShare && navigator.canShare({ files: [file] })) {
               await navigator.share({
                 files: [file],
                 title: shareTitle,
-                text: `${doc.docType} No. ${doc.invNo} from Buildtech Enterprises`
+                text: `${doc.docType} No. ${doc.invNo} from ${state.company.name || 'Company'}`
               });
               showToast('Shared ' + fileName);
             } else {
