@@ -303,10 +303,12 @@
         margin: 0;
       }
       html, body {
+        display: block !important;
         background: #fff !important;
         margin: 0 !important;
         padding: 0 !important;
         height: auto !important;
+        min-height: 0 !important;
       }
       main {
         padding: 0 !important;
@@ -527,7 +529,7 @@
               <div>
                 <label class="block text-xs font-medium text-slate-600 mb-1" for="f-inv-no">Invoice / Challan No.</label>
                 <input type="text" id="f-inv-no" class="w-full px-2.5 py-1.5 text-sm border border-slate-300 rounded-lg font-semibold" />
-                <div id="dup-no-hint" class="hidden text-[10px] font-semibold text-amber-700 mt-0.5">Already in Register</div>
+                <div id="dup-no-hint" class="hidden text-[11px] font-bold text-amber-800 bg-amber-100 border border-amber-300 rounded px-2 py-0.5 mt-1">&#9888; Already in Register</div>
               </div>
               <div>
                 <label class="block text-xs font-medium text-slate-600 mb-1" for="f-date">Dated</label>
@@ -1758,7 +1760,8 @@ function sheetToObjects(sheet) {
         const container = document.getElementById('preview-container');
         if (!container || container.classList.contains('pdf-capturing')) return;
         const pad = window.innerWidth < 640 ? 20 : 32;
-        const availW = Math.max(240, container.clientWidth - pad);
+        const rawW = container.clientWidth || Math.min(window.innerWidth - 24, 794);
+        const availW = Math.max(240, rawW - pad);
         const frames = container.querySelectorAll('.tally-scale-frame');
         frames.forEach(frame => {
           const sheet = frame.querySelector('.tally-sheet');
@@ -2761,8 +2764,11 @@ function sheetToObjects(sheet) {
           }
         });
 
-        document.getElementById('btn-print-doc').addEventListener('click', async () => {
-          if (!(await checkAlreadySavedBeforeExport('Print'))) return;
+        document.getElementById('btn-print-doc').addEventListener('click', () => {
+          const existing = findDuplicateInRegister(state.current.invNo, null);
+          if (existing) {
+            showToast(`Note: "${state.current.invNo}" is already saved in Register.`);
+          }
           try {
             window.print();
           } catch (e) {
