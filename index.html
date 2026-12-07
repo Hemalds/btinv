@@ -407,6 +407,19 @@
     </button>
   </nav>
 
+  <!-- Rename vs Save as New Modal -->
+  <div id="rename-new-modal" class="no-print hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 max-w-sm w-full p-5 space-y-3">
+      <h3 class="text-base font-bold text-slate-900">Save as New or Replace Existing?</h3>
+      <p id="rename-new-msg" class="text-xs text-slate-600 leading-relaxed"></p>
+      <div class="flex flex-wrap justify-end gap-2 pt-1">
+        <button type="button" id="btn-rn-cancel" class="px-3 py-1.5 text-xs text-slate-600 hover:bg-slate-100 rounded-lg font-medium">Cancel</button>
+        <button type="button" id="btn-rn-replace" class="px-3 py-1.5 text-xs bg-slate-200 hover:bg-slate-300 text-slate-800 font-semibold rounded-lg">Replace Existing</button>
+        <button type="button" id="btn-rn-new" class="px-4 py-1.5 text-xs bg-indigo-600 hover:bg-indigo-500 text-white font-semibold rounded-lg">Save as New Entry</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Duplicate Number Warning Modal -->
   <div id="dup-warn-modal" class="no-print hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl shadow-2xl border border-amber-200 max-w-sm w-full p-5 space-y-3">
@@ -1189,12 +1202,16 @@ function refreshTotalsRow(sheet, totalRowNum) {
 
 function sheetToObjects(sheet) {
   if (!sheet) return [];
+  const tz = sheet.getParent().getSpreadsheetTimeZone() || 'Asia/Kolkata';
   const rows = sheet.getDataRange().getValues();
   if (rows.length < 2) return [];
   const headers = rows[0];
   return rows.slice(1).filter(r => r[0] && r[0] !== 'Total').map(r => {
     const obj = {};
-    headers.forEach((h, i) => obj[h] = r[i]);
+    headers.forEach((h, i) => {
+      const v = r[i];
+      obj[h] = (v instanceof Date) ? Utilities.formatDate(v, tz, 'yyyy-MM-dd') : v;
+    });
     return obj;
   });
 }`;
@@ -1267,6 +1284,22 @@ function sheetToObjects(sheet) {
       function fmtNum(n, dec = 2) {
         const num = Number(n) || 0;
         return num.toLocaleString('en-IN', { minimumFractionDigits: dec, maximumFractionDigits: dec });
+      }
+
+      function parseSheetDate(val) {
+        if (!val) return '';
+        const str = String(val).trim();
+        if (/^\d{4}-\d{2}-\d{2}$/.test(str)) return str;
+        if (str.includes('T')) {
+          const dt = new Date(str);
+          if (!isNaN(dt.getTime())) {
+            const y = dt.getFullYear();
+            const m = String(dt.getMonth() + 1).padStart(2, '0');
+            const d = String(dt.getDate()).padStart(2, '0');
+            return `${y}-${m}-${d}`;
+          }
+        }
+        return str.slice(0, 10);
       }
 
       function fmtTallyDate(isoDate) {
@@ -2033,6 +2066,32 @@ function sheetToObjects(sheet) {
         hint.classList.toggle('hidden', !dup);
       }
 
+      function confirmRenameOrNew(oldNo, newNo) {
+        return new Promise((resolve) => {
+          const modal = document.getElementById('rename-new-modal');
+          document.getElementById('rename-new-msg').textContent =
+            `You changed the number from "${oldNo}" to "${newNo}". Do you want to save "${newNo}" as a new entry or replace "${oldNo}"?`;
+          document.getElementById('btn-rn-replace').textContent = `Replace "${oldNo}"`;
+          modal.classList.remove('hidden');
+          const bCancel = document.getElementById('btn-rn-cancel');
+          const bReplace = document.getElementById('btn-rn-replace');
+          const bNew = document.getElementById('btn-rn-new');
+          function finish(choice) {
+            modal.classList.add('hidden');
+            bCancel.removeEventListener('click', onCancel);
+            bReplace.removeEventListener('click', onReplace);
+            bNew.removeEventListener('click', onNew);
+            resolve(choice);
+          }
+          function onCancel() { finish('cancel'); }
+          function onReplace() { finish('replace'); }
+          function onNew() { finish('new'); }
+          bCancel.addEventListener('click', onCancel);
+          bReplace.addEventListener('click', onReplace);
+          bNew.addEventListener('click', onNew);
+        });
+      }
+
       function confirmDuplicateAction(title, msg, proceedLabel) {
         return new Promise((resolve) => {
           const modal = document.getElementById('dup-warn-modal');
@@ -2103,6 +2162,16 @@ function sheetToObjects(sheet) {
           showToast('Please enter an Invoice / Challan No. before saving.', true);
           return false;
         }
+        let idx = state.register.findIndex(r => r.id === d.id);
+        if (idx >= 0 && (state.register[idx].invNo || '').trim().toLowerCase() !== d.invNo.trim().toLowerCase()) {
+          const choice = await confirmRenameOrNew(state.register[idx].invNo, d.invNo);
+          if (choice === 'cancel') return false;
+          if (choice === 'new') {
+            d.id = 'DOC-' + Date.now();
+            state.current.id = d.id;
+            idx = -1;
+          }
+        }
         if (!bypassDupWarn) {
           const dup = findDuplicateInRegister(d.invNo, d.id);
           if (dup) {
@@ -2114,7 +2183,6 @@ function sheetToObjects(sheet) {
             if (!ok) return false;
           }
         }
-        const idx = state.register.findIndex(r => r.id === d.id);
         const matchNo = idx >= 0 ? state.register[idx].invNo : d.invNo;
         if (idx >= 0) {
           state.register[idx] = d;
@@ -2337,7 +2405,7 @@ function sheetToObjects(sheet) {
                 docType: inv.Doc_Type || 'Tax Invoice',
                 gstMode: Number(String(inv.IGST_Amount || 0).replace(/[^0-9.-]/g, '')) > 0 ? 'inter-excl' : 'intra-excl',
                 invNo: no,
-                date: String(inv.Date || '').slice(0, 10),
+                date: parseSheetDate(inv.Date),
                 status: inv.Status || 'Issued',
                 deliveryNote: inv.Delivery_Note || '',
                 paymentTerms: inv.Payment_Terms || '',
