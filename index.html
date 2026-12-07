@@ -1026,7 +1026,7 @@
         docType: 'Tax Invoice',
         gstMode: 'intra-excl-18',
         invNo: '',
-        date: new Date().toISOString().slice(0, 10),
+        date: todayLocalISO(),
         status: 'Issued',
         deliveryNote: '',
         paymentTerms: '',
@@ -1135,13 +1135,16 @@ function handleWrite(ss, payload) {
       if (key && String(invRows[i][1]) === key) foundRow = i + 1;
     }
     if (foundRow > 0) {
+      invSheet.getRange(foundRow, 3).setNumberFormat('@');
       invSheet.getRange(foundRow, 1, 1, r.length).setValues([r]);
     } else if (totalRow > 0) {
       invSheet.insertRowBefore(totalRow);
+      invSheet.getRange(totalRow, 3).setNumberFormat('@');
       invSheet.getRange(totalRow, 1, 1, r.length).setValues([r]);
       refreshTotalsRow(invSheet, totalRow + 1);
     } else {
       invSheet.appendRow(r);
+      invSheet.getRange(invSheet.getLastRow(), 3).setNumberFormat('@').setValue(String(r[2] || ''));
     }
     deleteRowsByCol(itemSheet, 0, key);
     if (r[1] !== key) deleteRowsByCol(itemSheet, 0, String(r[1]));
@@ -1202,7 +1205,7 @@ function refreshTotalsRow(sheet, totalRowNum) {
 
 function sheetToObjects(sheet) {
   if (!sheet) return [];
-  const tz = sheet.getParent().getSpreadsheetTimeZone() || 'Asia/Kolkata';
+  const tz = 'Asia/Kolkata';
   const rows = sheet.getDataRange().getValues();
   if (rows.length < 2) return [];
   const headers = rows[0];
@@ -1286,6 +1289,16 @@ function sheetToObjects(sheet) {
         return num.toLocaleString('en-IN', { minimumFractionDigits: dec, maximumFractionDigits: dec });
       }
 
+      function todayLocalISO() {
+        const dt = new Date();
+        return new Intl.DateTimeFormat('en-CA', {
+          timeZone: 'Asia/Kolkata',
+          year: 'numeric',
+          month: '2-digit',
+          day: '2-digit'
+        }).format(dt);
+      }
+
       function parseSheetDate(val) {
         if (!val) return '';
         const str = String(val).trim();
@@ -1293,10 +1306,12 @@ function sheetToObjects(sheet) {
         if (str.includes('T')) {
           const dt = new Date(str);
           if (!isNaN(dt.getTime())) {
-            const y = dt.getFullYear();
-            const m = String(dt.getMonth() + 1).padStart(2, '0');
-            const d = String(dt.getDate()).padStart(2, '0');
-            return `${y}-${m}-${d}`;
+            return new Intl.DateTimeFormat('en-CA', {
+              timeZone: 'Asia/Kolkata',
+              year: 'numeric',
+              month: '2-digit',
+              day: '2-digit'
+            }).format(dt);
           }
         }
         return str.slice(0, 10);
@@ -2706,7 +2721,7 @@ function sheetToObjects(sheet) {
             docType: state.current.docType || 'Tax Invoice',
             gstMode: state.current.gstMode || 'intra-excl',
             invNo: nextNum + '/26-27',
-            date: new Date().toISOString().slice(0, 10),
+            date: todayLocalISO(),
             status: 'Issued',
             deliveryNote: '', paymentTerms: '', refNo: '', otherRef: '', orderNo: '', orderDate: '',
             dispDocNo: '', delNoteDate: '', dispThrough: '', destination: '', termsOfDelivery: '',
@@ -2877,7 +2892,7 @@ function sheetToObjects(sheet) {
               const clone = JSON.parse(JSON.stringify(found));
               clone.id = 'DOC-' + Date.now();
               clone.invNo = found.invNo + '-COPY';
-              clone.date = new Date().toISOString().slice(0, 10);
+              clone.date = todayLocalISO();
               state.current = clone;
               populateFormFromCurrent();
               document.querySelector('[data-tab="editor"]').click();
