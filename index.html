@@ -2668,18 +2668,18 @@ function sheetToObjects(sheet) {
           }
           container.classList.add('pdf-capturing');
           const { jsPDF } = window.jspdf;
-          const pdf = new jsPDF({ orientation: 'p', unit: 'mm', format: 'a4' });
+          const pdf = new jsPDF({ orientation: 'p', unit: 'mm', format: 'a4', compress: true });
           try {
             for (let i = 0; i < sheets.length; i++) {
               const canvas = await window.html2canvas(sheets[i], {
-                scale: 2,
+                scale: 1.5,
                 useCORS: true,
                 backgroundColor: '#ffffff',
                 logging: false
               });
-              const imgData = canvas.toDataURL('image/jpeg', 0.96);
+              const imgData = canvas.toDataURL('image/jpeg', 0.80);
               if (i > 0) pdf.addPage('a4', 'p');
-              pdf.addImage(imgData, 'JPEG', 0, 0, 210, 297);
+              pdf.addImage(imgData, 'JPEG', 0, 0, 210, 297, undefined, 'FAST');
             }
           } finally {
             container.classList.remove('pdf-capturing');
@@ -2783,7 +2783,7 @@ function sheetToObjects(sheet) {
         };
         document.getElementById('btn-copy-tsv').addEventListener('click', handleCopyTsv);
         document.getElementById('btn-copy-tsv-2').addEventListener('click', handleCopyTsv);
-        document.getElementById('btn-export-csv').addEventListener('click', exportRegisterCsv);
+                document.getElementById('btn-export-csv').addEventListener('click', exportRegisterCsv);
         document.getElementById('btn-export-csv-2').addEventListener('click', exportRegisterCsv);
         document.getElementById('btn-save-doc-2').addEventListener('click', () => saveCurrentToRegister(false));
         document.getElementById('btn-push-all-sheets').addEventListener('click', pushToGoogleSheets);
