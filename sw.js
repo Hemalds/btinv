@@ -1,4 +1,4 @@
-const CACHE_NAME = 'bt-invoice-v21';
+const CACHE_NAME = 'bt-invoice-v22';
 const ASSETS = [
   './',
   './index.html',
