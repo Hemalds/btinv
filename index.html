@@ -437,6 +437,55 @@
     </div>
   </div>
 
+  <!-- Delete Confirmation Modal -->
+  <div id="delete-confirm-modal" class="no-print hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-2xl border border-red-200 max-w-sm w-full p-5 space-y-3">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-full bg-red-100 text-red-700 flex items-center justify-center font-bold shrink-0">&#128465;</div>
+        <h3 class="text-base font-bold text-slate-900">Delete Record?</h3>
+      </div>
+      <p id="delete-confirm-msg" class="text-xs text-slate-600 leading-relaxed"></p>
+      <div class="flex justify-end gap-2 pt-1">
+        <button type="button" id="btn-del-cancel" class="px-3 py-1.5 text-xs text-slate-700 hover:bg-slate-100 rounded-lg font-semibold">Cancel</button>
+        <button type="button" id="btn-del-confirm" class="px-4 py-1.5 text-xs bg-red-600 hover:bg-red-500 text-white font-bold rounded-lg shadow-xs">Yes, Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Master Action Confirmation Modal -->
+  <div id="master-confirm-modal" class="no-print hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div id="master-confirm-card" class="bg-white rounded-2xl shadow-2xl border border-slate-200 max-w-sm w-full p-5 space-y-3">
+      <div class="flex items-center gap-2.5">
+        <div id="master-confirm-icon" class="w-9 h-9 rounded-full bg-amber-100 text-amber-700 flex items-center justify-center font-bold shrink-0">!</div>
+        <h3 id="master-confirm-title" class="text-base font-bold text-slate-900">Confirm Action</h3>
+      </div>
+      <p id="master-confirm-msg" class="text-xs text-slate-600 leading-relaxed"></p>
+      <div class="flex justify-end gap-2 pt-1">
+        <button type="button" id="btn-mc-cancel" class="px-3 py-1.5 text-xs text-slate-700 hover:bg-slate-100 rounded-lg font-semibold">Cancel</button>
+        <button type="button" id="btn-mc-ok" class="px-4 py-1.5 text-xs bg-indigo-600 hover:bg-indigo-500 text-white font-bold rounded-lg shadow-xs">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Company Settings Passcode Modal -->
+  <div id="company-passcode-modal" class="no-print hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-2xl border border-sky-200 max-w-sm w-full p-5 space-y-3">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <div class="w-8 h-8 rounded-full bg-sky-100 text-sky-700 flex items-center justify-center font-bold">&#128274;</div>
+          <h3 class="text-base font-bold text-slate-900">Unlock Company Settings</h3>
+        </div>
+        <button type="button" id="btn-close-company-modal" class="text-slate-400 hover:text-slate-600 text-lg leading-none">&times;</button>
+      </div>
+      <p class="text-xs text-slate-600">Enter your sync passcode to edit Company &amp; Bank details.</p>
+      <input type="password" id="company-gate-pin" placeholder="Enter passcode" class="w-full px-3 py-2 text-sm border border-sky-300 rounded-lg focus:ring-2 focus:ring-sky-500" />
+      <div class="flex justify-end gap-2 pt-1">
+        <button type="button" id="btn-cancel-company-modal" class="px-3 py-1.5 text-xs text-slate-600 hover:bg-slate-100 rounded-lg font-semibold">Cancel</button>
+        <button type="button" id="btn-unlock-company-confirm" class="px-4 py-1.5 text-xs bg-sky-600 hover:bg-sky-500 text-white font-bold rounded-lg shadow-xs">Unlock</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Passcode Unlock Modal -->
   <div id="passcode-modal" class="no-print hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 max-w-sm w-full p-5 space-y-3">
@@ -747,21 +796,48 @@
     <!-- VIEW 2: REGISTER & HISTORY -->
     <section id="view-register" class="view-section hidden no-print">
       <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-4 sm:p-6">
-        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
           <div>
             <h2 class="text-lg font-bold text-slate-900">Invoice &amp; Challan Register</h2>
-            <p class="text-xs text-slate-500">All saved documents stored locally and synced with your Google Sheet</p>
+            <p id="reg-filter-summary" class="text-xs text-slate-500">All saved documents stored locally and synced with your Google Sheet</p>
           </div>
           <div class="flex flex-wrap items-center gap-2">
-            <input type="text" id="reg-search" placeholder="Search party, no., destination..." class="px-3 py-1.5 text-sm border border-slate-300 rounded-lg w-56" />
-            <select id="reg-filter-type" class="px-2.5 py-1.5 text-sm border border-slate-300 rounded-lg">
+            <button type="button" id="btn-sync-register" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold transition">Sync from Sheet</button>
+            <button type="button" id="btn-export-csv" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-white text-xs font-semibold transition">Export CSV</button>
+          </div>
+        </div>
+        <div class="p-3 mb-4 rounded-xl bg-slate-50 border border-slate-200 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-2.5 items-end">
+          <div class="lg:col-span-3">
+            <label class="block text-[11px] font-bold uppercase tracking-wide text-slate-600 mb-1" for="reg-search">Search</label>
+            <input type="text" id="reg-search" placeholder="Search party, no., destination..." class="w-full px-3 py-1.5 text-sm bg-white border border-slate-300 rounded-lg" />
+          </div>
+          <div class="lg:col-span-3">
+            <label class="block text-[11px] font-bold uppercase tracking-wide text-slate-600 mb-1" for="reg-filter-party">Party</label>
+            <select id="reg-filter-party" class="w-full px-2.5 py-1.5 text-sm bg-white border border-slate-300 rounded-lg">
+              <option value="ALL">All Parties</option>
+            </select>
+          </div>
+          <div class="lg:col-span-2">
+            <label class="block text-[11px] font-bold uppercase tracking-wide text-slate-600 mb-1" for="reg-filter-type">Doc Type</label>
+            <select id="reg-filter-type" class="w-full px-2.5 py-1.5 text-sm bg-white border border-slate-300 rounded-lg">
               <option value="ALL">All Types</option>
               <option value="Tax Invoice">Tax Invoice</option>
               <option value="Invoice-cum-Challan">Invoice-cum-Challan</option>
               <option value="Delivery Challan">Delivery Challan</option>
             </select>
-            <button type="button" id="btn-sync-register" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold transition">Sync from Sheet</button>
-            <button type="button" id="btn-export-csv" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-white text-xs font-semibold transition">Export CSV</button>
+          </div>
+          <div class="lg:col-span-3 grid grid-cols-2 gap-2">
+            <div>
+              <label class="block text-[11px] font-bold uppercase tracking-wide text-slate-600 mb-1" for="reg-filter-from">From Date</label>
+              <input type="date" id="reg-filter-from" class="w-full px-2 py-1.5 text-xs sm:text-sm bg-white border border-slate-300 rounded-lg" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold uppercase tracking-wide text-slate-600 mb-1" for="reg-filter-to">To Date</label>
+              <input type="date" id="reg-filter-to" class="w-full px-2 py-1.5 text-xs sm:text-sm bg-white border border-slate-300 rounded-lg" />
+            </div>
+          </div>
+          <div class="lg:col-span-1">
+            <button type="button" id="btn-reg-clear-filters" class="w-full px-2.5 py-1.5 text-xs font-bold text-slate-700 bg-white hover:bg-slate-200 border border-slate-300 rounded-lg transition">Clear</button>
           </div>
         </div>
 
@@ -790,55 +866,55 @@
 
     <!-- VIEW 3: CLIENTS & PRODUCTS MASTER -->
     <section id="view-masters" class="view-section hidden no-print space-y-5">
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
-        <!-- Clients Master -->
-        <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-4 sm:p-5">
-          <div class="flex items-center justify-between mb-3">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 items-start">
+        <!-- Clients Master (Amber Shade) -->
+        <div class="rounded-xl bg-amber-50/70 border-2 border-amber-300 shadow-xs p-4 sm:p-5 space-y-3">
+          <div class="flex items-center justify-between gap-2">
             <div>
-              <h2 class="text-base font-bold text-slate-900">Clients Master</h2>
-              <p class="text-xs text-slate-500">Synced with <code class="bg-slate-100 px-1 rounded">Clients_Master</code> tab</p>
+              <h2 class="text-base font-extrabold uppercase tracking-wider text-amber-900">Clients Master</h2>
+              <p class="text-xs text-amber-800/80">Synced with <code class="bg-white/80 border border-amber-200 px-1 rounded">Clients_Master</code> tab</p>
             </div>
-            <button type="button" id="btn-add-client" class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold">+ Add Client</button>
+            <button type="button" id="btn-add-client" class="px-3.5 py-2 rounded-lg bg-amber-600 hover:bg-amber-500 text-white text-xs font-bold shadow-xs transition shrink-0">+ Add Client</button>
           </div>
-          <div class="mb-3">
-            <input type="text" id="mc-search" placeholder="Search clients by name, address, destination, GSTIN..." class="w-full px-3 py-1.5 text-sm border border-slate-300 rounded-lg" />
+          <div>
+            <input type="text" id="mc-search" placeholder="&#128269; Search clients by name, address, destination, GSTIN..." class="w-full px-3 py-2 text-sm font-medium bg-white border-2 border-amber-300 rounded-lg focus:ring-2 focus:ring-amber-500" />
           </div>
-          <div id="clients-form-box" class="hidden mb-4 p-3 bg-slate-50 rounded-lg border border-slate-200 space-y-2">
+          <div id="clients-form-box" class="hidden p-3 bg-white rounded-xl border-2 border-amber-300 shadow-xs space-y-2.5">
             <div class="grid grid-cols-2 gap-2">
               <input type="hidden" id="mc-edit-idx" value="-1" />
-              <input type="text" id="mc-name" placeholder="Party Name *" class="col-span-2 px-2.5 py-1.5 text-sm border border-slate-300 rounded-lg" />
-              <input type="text" id="mc-addr" placeholder="Address *" class="col-span-2 px-2.5 py-1.5 text-sm border border-slate-300 rounded-lg" />
-              <input type="text" id="mc-state" value="Gujarat" placeholder="State" class="px-2.5 py-1.5 text-sm border border-slate-300 rounded-lg" />
-              <input type="text" id="mc-code" value="24" placeholder="State Code" class="px-2.5 py-1.5 text-sm border border-slate-300 rounded-lg" />
-              <input type="text" id="mc-gstin" placeholder="GSTIN/UIN" class="px-2.5 py-1.5 text-sm border border-slate-300 rounded-lg" />
-              <input type="text" id="mc-dest" placeholder="Default Destination" class="px-2.5 py-1.5 text-sm border border-slate-300 rounded-lg" />
+              <input type="text" id="mc-name" placeholder="Party Name *" class="col-span-2 px-2.5 py-1.5 text-sm bg-amber-50/30 border border-amber-300 rounded-lg font-semibold" />
+              <input type="text" id="mc-addr" placeholder="Address *" class="col-span-2 px-2.5 py-1.5 text-sm bg-amber-50/30 border border-amber-300 rounded-lg" />
+              <input type="text" id="mc-state" value="Gujarat" placeholder="State" class="px-2.5 py-1.5 text-sm bg-amber-50/30 border border-amber-300 rounded-lg" />
+              <input type="text" id="mc-code" value="24" placeholder="State Code" class="px-2.5 py-1.5 text-sm bg-amber-50/30 border border-amber-300 rounded-lg" />
+              <input type="text" id="mc-gstin" placeholder="GSTIN/UIN" class="px-2.5 py-1.5 text-sm bg-amber-50/30 border border-amber-300 rounded-lg" />
+              <input type="text" id="mc-dest" placeholder="Default Destination" class="px-2.5 py-1.5 text-sm bg-amber-50/30 border border-amber-300 rounded-lg" />
             </div>
             <div class="flex justify-end gap-2">
-              <button type="button" id="btn-cancel-client" class="px-3 py-1 text-xs text-slate-600 hover:bg-slate-200 rounded-md">Cancel</button>
-              <button type="button" id="btn-save-client" class="px-3 py-1 text-xs bg-emerald-600 text-white rounded-md font-semibold">Save Client</button>
+              <button type="button" id="btn-cancel-client" class="px-3 py-1.5 text-xs text-slate-700 hover:bg-slate-100 rounded-lg font-semibold">Cancel</button>
+              <button type="button" id="btn-save-client" class="px-3.5 py-1.5 text-xs bg-amber-600 hover:bg-amber-500 text-white rounded-lg font-bold shadow-xs">Save Client</button>
             </div>
           </div>
-          <div id="clients-list" class="divide-y divide-slate-100 text-sm"></div>
+          <div id="clients-list" class="space-y-2.5 text-sm"></div>
         </div>
 
-        <!-- Items Master -->
-        <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-4 sm:p-5">
-          <div class="flex items-center justify-between mb-3">
+        <!-- Items Master (Emerald Shade) -->
+        <div class="rounded-xl bg-emerald-50/70 border-2 border-emerald-300 shadow-xs p-4 sm:p-5 space-y-3">
+          <div class="flex items-center justify-between gap-2">
             <div>
-              <h2 class="text-base font-bold text-slate-900">Items Master</h2>
-              <p class="text-xs text-slate-500">Synced with <code class="bg-slate-100 px-1 rounded">Products_Master</code> tab</p>
+              <h2 class="text-base font-extrabold uppercase tracking-wider text-emerald-900">Items Master</h2>
+              <p class="text-xs text-emerald-800/80">Synced with <code class="bg-white/80 border border-emerald-200 px-1 rounded">Products_Master</code> tab</p>
             </div>
-            <button type="button" id="btn-add-product" class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold">+ Add Item</button>
+            <button type="button" id="btn-add-product" class="px-3.5 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold shadow-xs transition shrink-0">+ Add Item</button>
           </div>
-          <div id="products-form-box" class="hidden mb-4 p-3 bg-slate-50 rounded-lg border border-slate-200 space-y-2">
+          <div id="products-form-box" class="hidden p-3 bg-white rounded-xl border-2 border-emerald-300 shadow-xs space-y-2.5">
             <div class="grid grid-cols-2 gap-2">
               <input type="hidden" id="mp-edit-idx" value="-1" />
-              <input type="text" id="mp-title" value="CONCRETE PAVER BLOCKS" placeholder="Description Title *" class="col-span-2 px-2.5 py-1.5 text-sm border border-slate-300 rounded-lg" />
-              <textarea id="mp-sub" rows="2" placeholder="Sub-description (optional — leave blank)" class="col-span-2 px-2.5 py-1.5 text-sm border border-slate-300 rounded-lg"></textarea>
-              <input type="text" id="mp-hsn" value="6810" placeholder="HSN/SAC" class="px-2.5 py-1.5 text-sm border border-slate-300 rounded-lg" />
-              <input type="text" id="mp-unit" value="Sq.Ft." placeholder="Unit (Sq.Ft., Pcs, R.Ft.)" class="px-2.5 py-1.5 text-sm border border-slate-300 rounded-lg" />
-              <input type="number" step="0.01" id="mp-rate" placeholder="Default Rate" class="px-2.5 py-1.5 text-sm border border-slate-300 rounded-lg" />
-              <select id="mp-gst" class="px-2.5 py-1.5 text-sm border border-slate-300 rounded-lg">
+              <input type="text" id="mp-title" value="CONCRETE PAVER BLOCKS" placeholder="Description Title *" class="col-span-2 px-2.5 py-1.5 text-sm bg-emerald-50/30 border border-emerald-300 rounded-lg font-semibold" />
+              <textarea id="mp-sub" rows="2" placeholder="Sub-description (optional — leave blank)" class="col-span-2 px-2.5 py-1.5 text-sm bg-emerald-50/30 border border-emerald-300 rounded-lg"></textarea>
+              <input type="text" id="mp-hsn" value="6810" placeholder="HSN/SAC" class="px-2.5 py-1.5 text-sm bg-emerald-50/30 border border-emerald-300 rounded-lg" />
+              <input type="text" id="mp-unit" value="Sq.Ft." placeholder="Unit (Sq.Ft., Pcs, R.Ft.)" class="px-2.5 py-1.5 text-sm bg-emerald-50/30 border border-emerald-300 rounded-lg" />
+              <input type="number" step="0.01" id="mp-rate" placeholder="Default Rate" class="px-2.5 py-1.5 text-sm bg-emerald-50/30 border border-emerald-300 rounded-lg" />
+              <select id="mp-gst" class="px-2.5 py-1.5 text-sm bg-emerald-50/30 border border-emerald-300 rounded-lg">
                 <option value="0">GST 0%</option>
                 <option value="5">GST 5% (2.5% + 2.5%)</option>
                 <option value="12">GST 12% (6% + 6%)</option>
@@ -847,74 +923,78 @@
               </select>
             </div>
             <div class="flex justify-end gap-2">
-              <button type="button" id="btn-cancel-product" class="px-3 py-1 text-xs text-slate-600 hover:bg-slate-200 rounded-md">Cancel</button>
-              <button type="button" id="btn-save-product" class="px-3 py-1 text-xs bg-emerald-600 text-white rounded-md font-semibold">Save Item</button>
+              <button type="button" id="btn-cancel-product" class="px-3 py-1.5 text-xs text-slate-700 hover:bg-slate-100 rounded-lg font-semibold">Cancel</button>
+              <button type="button" id="btn-save-product" class="px-3.5 py-1.5 text-xs bg-emerald-600 hover:bg-emerald-500 text-white rounded-lg font-bold shadow-xs">Save Item</button>
             </div>
           </div>
-          <div id="products-list" class="divide-y divide-slate-100 text-sm"></div>
+          <div id="products-list" class="space-y-2.5 text-sm"></div>
         </div>
       </div>
 
-      <!-- Company Settings -->
-      <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-4 sm:p-5">
-        <div class="flex items-center justify-between mb-3">
+      <!-- Company Settings (Sky Blue Shade) -->
+      <div class="rounded-xl bg-sky-50/80 border-2 border-sky-300 shadow-xs p-4 sm:p-5 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 class="text-base font-bold text-slate-900">Company &amp; Bank Settings</h2>
-            <p class="text-xs text-slate-500">Printed on every Tax Invoice &amp; Delivery Challan</p>
+            <h2 class="text-base font-extrabold uppercase tracking-wider text-sky-900">Company &amp; Bank Settings</h2>
+            <p id="company-lock-hint" class="text-xs text-sky-800/80">&#128274; Locked &mdash; unlock with passcode to edit</p>
           </div>
-          <button type="button" id="btn-save-company" class="px-3.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold">Update Settings</button>
+          <div class="flex items-center gap-2">
+            <button type="button" id="btn-unlock-company" class="px-4 py-2 rounded-lg bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold shadow-xs transition">&#128274; Unlock to Edit</button>
+            <button type="button" id="btn-lock-company" class="hidden px-3 py-2 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-800 text-xs font-bold transition">Lock</button>
+            <button type="button" id="btn-save-company" class="hidden px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold shadow-xs transition">Update Settings</button>
+          </div>
         </div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-sm">
+        <div id="company-fields-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-sm">
           <div>
-            <label class="block text-xs font-medium text-slate-600 mb-1">Company Name</label>
-            <input type="text" id="cs-name" class="w-full px-2.5 py-1.5 border border-slate-300 rounded-lg" />
+            <label class="block text-xs font-semibold text-sky-900 mb-1">Company Name</label>
+            <input type="text" id="cs-name" class="w-full px-2.5 py-1.5 bg-white border border-sky-300 rounded-lg font-semibold" />
           </div>
           <div class="sm:col-span-2">
-            <label class="block text-xs font-medium text-slate-600 mb-1">Address</label>
-            <input type="text" id="cs-addr" class="w-full px-2.5 py-1.5 border border-slate-300 rounded-lg" />
+            <label class="block text-xs font-semibold text-sky-900 mb-1">Address</label>
+            <input type="text" id="cs-addr" class="w-full px-2.5 py-1.5 bg-white border border-sky-300 rounded-lg" />
           </div>
           <div>
-            <label class="block text-xs font-medium text-slate-600 mb-1">MSME Reg No</label>
-            <input type="text" id="cs-msme" class="w-full px-2.5 py-1.5 border border-slate-300 rounded-lg" />
+            <label class="block text-xs font-semibold text-sky-900 mb-1">MSME Reg No</label>
+            <input type="text" id="cs-msme" class="w-full px-2.5 py-1.5 bg-white border border-sky-300 rounded-lg" />
           </div>
           <div>
-            <label class="block text-xs font-medium text-slate-600 mb-1">GSTIN/UIN</label>
-            <input type="text" id="cs-gstin" class="w-full px-2.5 py-1.5 border border-slate-300 rounded-lg" />
+            <label class="block text-xs font-semibold text-sky-900 mb-1">GSTIN/UIN</label>
+            <input type="text" id="cs-gstin" class="w-full px-2.5 py-1.5 bg-white border border-sky-300 rounded-lg" />
           </div>
           <div>
-            <label class="block text-xs font-medium text-slate-600 mb-1">PAN</label>
-            <input type="text" id="cs-pan" class="w-full px-2.5 py-1.5 border border-slate-300 rounded-lg" />
+            <label class="block text-xs font-semibold text-sky-900 mb-1">PAN</label>
+            <input type="text" id="cs-pan" class="w-full px-2.5 py-1.5 bg-white border border-sky-300 rounded-lg" />
           </div>
           <div>
-            <label class="block text-xs font-medium text-slate-600 mb-1">State &amp; Code</label>
+            <label class="block text-xs font-semibold text-sky-900 mb-1">State &amp; Code</label>
             <div class="flex gap-2">
-              <input type="text" id="cs-state" class="w-2/3 px-2.5 py-1.5 border border-slate-300 rounded-lg" />
-              <input type="text" id="cs-code" class="w-1/3 px-2.5 py-1.5 border border-slate-300 rounded-lg" />
+              <input type="text" id="cs-state" class="w-2/3 px-2.5 py-1.5 bg-white border border-sky-300 rounded-lg" />
+              <input type="text" id="cs-code" class="w-1/3 px-2.5 py-1.5 bg-white border border-sky-300 rounded-lg" />
             </div>
           </div>
           <div>
-            <label class="block text-xs font-medium text-slate-600 mb-1">Email</label>
-            <input type="text" id="cs-email" class="w-full px-2.5 py-1.5 border border-slate-300 rounded-lg" />
+            <label class="block text-xs font-semibold text-sky-900 mb-1">Email</label>
+            <input type="text" id="cs-email" class="w-full px-2.5 py-1.5 bg-white border border-sky-300 rounded-lg" />
           </div>
           <div>
-            <label class="block text-xs font-medium text-slate-600 mb-1">Bank A/c Holder</label>
-            <input type="text" id="cs-bank-holder" class="w-full px-2.5 py-1.5 border border-slate-300 rounded-lg" />
+            <label class="block text-xs font-semibold text-sky-900 mb-1">Bank A/c Holder</label>
+            <input type="text" id="cs-bank-holder" class="w-full px-2.5 py-1.5 bg-white border border-sky-300 rounded-lg" />
           </div>
           <div>
-            <label class="block text-xs font-medium text-slate-600 mb-1">Bank Name</label>
-            <input type="text" id="cs-bank-name" class="w-full px-2.5 py-1.5 border border-slate-300 rounded-lg" />
+            <label class="block text-xs font-semibold text-sky-900 mb-1">Bank Name</label>
+            <input type="text" id="cs-bank-name" class="w-full px-2.5 py-1.5 bg-white border border-sky-300 rounded-lg" />
           </div>
           <div>
-            <label class="block text-xs font-medium text-slate-600 mb-1">A/c No.</label>
-            <input type="text" id="cs-bank-ac" class="w-full px-2.5 py-1.5 border border-slate-300 rounded-lg" />
+            <label class="block text-xs font-semibold text-sky-900 mb-1">A/c No.</label>
+            <input type="text" id="cs-bank-ac" class="w-full px-2.5 py-1.5 bg-white border border-sky-300 rounded-lg" />
           </div>
           <div>
-            <label class="block text-xs font-medium text-slate-600 mb-1">Branch &amp; IFS Code</label>
-            <input type="text" id="cs-bank-ifsc" class="w-full px-2.5 py-1.5 border border-slate-300 rounded-lg" />
+            <label class="block text-xs font-semibold text-sky-900 mb-1">Branch &amp; IFS Code</label>
+            <input type="text" id="cs-bank-ifsc" class="w-full px-2.5 py-1.5 bg-white border border-sky-300 rounded-lg" />
           </div>
           <div class="sm:col-span-2">
-            <label class="block text-xs font-medium text-slate-600 mb-1">Jurisdiction Line</label>
-            <input type="text" id="cs-jurisdiction" class="w-full px-2.5 py-1.5 border border-slate-300 rounded-lg" />
+            <label class="block text-xs font-semibold text-sky-900 mb-1">Jurisdiction Line</label>
+            <input type="text" id="cs-jurisdiction" class="w-full px-2.5 py-1.5 bg-white border border-sky-300 rounded-lg" />
           </div>
         </div>
       </div>
@@ -1245,7 +1325,7 @@ function sheetToObjects(sheet) {
             if (Array.isArray(parsed.clients)) state.clients = parsed.clients;
             if (Array.isArray(parsed.products)) state.products = parsed.products;
             if (Array.isArray(parsed.register) && parsed.register.length) state.register = parsed.register;
-            if (parsed.current) state.current = parsed.current;
+            // Always start in a fresh New Invoice on app open
             if (typeof parsed.gsUrl === 'string' && parsed.gsUrl.trim()) {
               state.gsUrl = parsed.gsUrl.trim();
             }
@@ -1962,18 +2042,18 @@ function sheetToObjects(sheet) {
             (c.gstin || '').toLowerCase().includes(q));
 
         document.getElementById('clients-list').innerHTML = filtered.map(({ c, i }) => `
-          <div class="py-2.5 flex items-start justify-between gap-2">
+          <div class="p-3 rounded-xl bg-white border border-amber-200 shadow-2xs space-y-2">
             <div>
-              <div class="font-semibold text-slate-800">${esc(c.name)}</div>
-              <div class="text-xs text-slate-500">${esc(c.address)} &bull; ${esc(c.state)} (${esc(c.code)}) ${c.destination ? '&bull; Dest: ' + esc(c.destination) : ''} ${c.gstin ? '&bull; GSTIN: ' + esc(c.gstin) : ''}</div>
+              <div class="font-bold text-slate-900">${esc(c.name)}</div>
+              <div class="text-xs text-slate-600 mt-0.5">${esc(c.address)} &bull; ${esc(c.state)} (${esc(c.code)}) ${c.destination ? '&bull; Dest: ' + esc(c.destination) : ''} ${c.gstin ? '&bull; GSTIN: ' + esc(c.gstin) : ''}</div>
             </div>
-            <div class="flex items-center gap-2 shrink-0">
-              <button type="button" class="btn-use-client text-xs text-indigo-600 hover:underline font-medium" data-idx="${i}">Use</button>
-              <button type="button" class="btn-edit-client text-xs text-slate-600 hover:underline font-medium" data-idx="${i}">Edit</button>
-              <button type="button" class="btn-del-client text-xs text-red-600 hover:underline" data-idx="${i}">Delete</button>
+            <div class="grid grid-cols-3 gap-2 pt-1">
+              <button type="button" class="btn-use-client py-1.5 px-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold shadow-2xs transition text-center" data-idx="${i}">Use</button>
+              <button type="button" class="btn-edit-client py-1.5 px-2 rounded-lg bg-sky-50 hover:bg-sky-100 text-sky-800 border border-sky-300 text-xs font-bold transition text-center" data-idx="${i}">Edit</button>
+              <button type="button" class="btn-del-client py-1.5 px-2 rounded-lg bg-red-50 hover:bg-red-100 text-red-700 border border-red-300 text-xs font-bold transition text-center" data-idx="${i}">Delete</button>
             </div>
           </div>
-        `).join('') || '<div class="py-4 text-center text-xs text-slate-400">No matching clients found.</div>';
+        `).join('') || '<div class="py-4 text-center text-xs text-amber-800/60 bg-white/60 rounded-xl border border-dashed border-amber-300">No matching clients found.</div>';
       }
 
       function renderDropdownsAndMasters() {
@@ -1988,17 +2068,17 @@ function sheetToObjects(sheet) {
         renderClientsMasterList();
 
         document.getElementById('products-list').innerHTML = state.products.map((p, i) => `
-          <div class="py-2.5 flex items-start justify-between gap-2">
+          <div class="p-3 rounded-xl bg-white border border-emerald-200 shadow-2xs space-y-2">
             <div>
-              <div class="font-semibold text-slate-800">${esc(p.title)}${p.sub ? ' &mdash; <span class="text-indigo-700">' + esc(p.sub) + '</span>' : ''}</div>
-              <div class="text-xs text-slate-500">HSN: ${esc(p.hsn)} &bull; Unit: ${esc(p.unit)} &bull; Rate: ₹${fmtNum(p.rate)} &bull; GST: ${p.gst}%</div>
+              <div class="font-bold text-slate-900">${esc(p.title)}${p.sub ? ' &mdash; <span class="text-emerald-700">' + esc(p.sub) + '</span>' : ''}</div>
+              <div class="text-xs text-slate-600 mt-0.5">HSN: ${esc(p.hsn)} &bull; Unit: ${esc(p.unit)} &bull; Rate: ₹${fmtNum(p.rate)} &bull; GST: ${p.gst}%</div>
             </div>
-            <div class="flex items-center gap-2 shrink-0">
-              <button type="button" class="btn-edit-product text-xs text-slate-600 hover:underline font-medium" data-idx="${i}">Edit</button>
-              <button type="button" class="btn-del-product text-xs text-red-600 hover:underline" data-idx="${i}">Delete</button>
+            <div class="grid grid-cols-2 gap-2 pt-1">
+              <button type="button" class="btn-edit-product py-1.5 px-2 rounded-lg bg-sky-50 hover:bg-sky-100 text-sky-800 border border-sky-300 text-xs font-bold transition text-center" data-idx="${i}">Edit</button>
+              <button type="button" class="btn-del-product py-1.5 px-2 rounded-lg bg-red-50 hover:bg-red-100 text-red-700 border border-red-300 text-xs font-bold transition text-center" data-idx="${i}">Delete</button>
             </div>
           </div>
-        `).join('') || '<div class="py-4 text-center text-xs text-slate-400">No items saved yet.</div>';
+        `).join('') || '<div class="py-4 text-center text-xs text-emerald-800/60 bg-white/60 rounded-xl border border-dashed border-emerald-300">No items saved yet.</div>';
 
         const co = state.company;
         document.getElementById('cs-name').value = co.name;
@@ -2016,21 +2096,61 @@ function sheetToObjects(sheet) {
         document.getElementById('cs-jurisdiction').value = co.jurisdiction;
       }
 
-      function renderRegister() {
+      function getFilteredRegister(refreshPartyOptions) {
         const q = (document.getElementById('reg-search').value || '').toLowerCase();
         const typeFilter = document.getElementById('reg-filter-type').value;
+        const partyEl = document.getElementById('reg-filter-party');
+        const prevParty = partyEl ? partyEl.value : 'ALL';
+        const fromDate = document.getElementById('reg-filter-from').value || '';
+        const toDate = document.getElementById('reg-filter-to').value || '';
 
-        const filtered = state.register.filter(r => {
-          if (typeFilter !== 'ALL' && r.docType !== typeFilter) return false;
-          if (!q) return true;
-          return (r.invNo || '').toLowerCase().includes(q) ||
-            (r.buyerName || '').toLowerCase().includes(q) ||
-            (r.destination || '').toLowerCase().includes(q);
-        });
+        if (refreshPartyOptions && partyEl) {
+          const parties = Array.from(new Set(
+            state.register.map(r => (r.buyerName || '').trim()).filter(Boolean)
+          )).sort((a, b) => a.localeCompare(b));
+          partyEl.innerHTML = '<option value="ALL">All Parties</option>' +
+            parties.map(p => `<option value="${esc(p)}">${esc(p)}</option>`).join('');
+          partyEl.value = parties.includes(prevParty) ? prevParty : 'ALL';
+        }
+        const partyFilter = partyEl ? partyEl.value : 'ALL';
+
+        const filtered = state.register
+          .map((r, idx) => ({ r, idx }))
+          .filter(({ r }) => {
+            if (typeFilter !== 'ALL' && r.docType !== typeFilter) return false;
+            if (partyFilter !== 'ALL' && (r.buyerName || '').trim() !== partyFilter) return false;
+            const dStr = String(r.date || '').slice(0, 10);
+            if (fromDate && (!dStr || dStr < fromDate)) return false;
+            if (toDate && (!dStr || dStr > toDate)) return false;
+            if (!q) return true;
+            return (r.invNo || '').toLowerCase().includes(q) ||
+              (r.buyerName || '').toLowerCase().includes(q) ||
+              (r.destination || '').toLowerCase().includes(q);
+          })
+          .sort((a, b) => {
+            const da = String(a.r.date || '');
+            const db = String(b.r.date || '');
+            if (db !== da) return db.localeCompare(da);
+            return a.idx - b.idx;
+          })
+          .map(x => x.r);
+
+        return { filtered, q, typeFilter, partyFilter, fromDate, toDate };
+      }
+
+      function renderRegister() {
+        const { filtered, q, typeFilter, partyFilter, fromDate, toDate } = getFilteredRegister(true);
 
         document.getElementById('reg-count-badge').textContent = state.register.length;
         const mrb = document.getElementById('mob-reg-count');
         if (mrb) mrb.textContent = state.register.length;
+        const sumEl = document.getElementById('reg-filter-summary');
+        if (sumEl) {
+          const isFiltered = Boolean(q || typeFilter !== 'ALL' || partyFilter !== 'ALL' || fromDate || toDate);
+          sumEl.textContent = isFiltered
+            ? ('Showing ' + filtered.length + ' of ' + state.register.length + ' saved documents')
+            : 'All saved documents stored locally and synced with your Google Sheet';
+        }
 
         document.getElementById('register-mobile-list').innerHTML = filtered.map(r => {
           const t = computeTotals(r);
@@ -2052,10 +2172,10 @@ function sheetToObjects(sheet) {
                 <span class="truncate font-medium text-slate-800">${esc(r.buyerName)}${r.destination ? ' &bull; ' + esc(r.destination) : ''}</span>
                 <span class="shrink-0">${fmtNum(t.totalQty)} ${esc(t.primaryUnit)}</span>
               </div>
-              <div class="flex items-center gap-4 pt-0.5">
-                <button type="button" class="btn-reg-load text-xs text-indigo-600 font-semibold" data-id="${esc(r.id)}">Open</button>
-                <button type="button" class="btn-reg-dup text-xs text-slate-600" data-id="${esc(r.id)}">Clone</button>
-                <button type="button" class="btn-reg-del text-xs text-red-600" data-id="${esc(r.id)}">Delete</button>
+              <div class="grid grid-cols-3 gap-2 pt-1.5">
+                <button type="button" class="btn-reg-load py-1.5 px-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold shadow-xs transition text-center" data-id="${esc(r.id)}">Open</button>
+                <button type="button" class="btn-reg-dup py-1.5 px-2 rounded-lg bg-sky-50 hover:bg-sky-100 text-sky-800 border border-sky-300 text-xs font-bold transition text-center" data-id="${esc(r.id)}">Clone</button>
+                <button type="button" class="btn-reg-del py-1.5 px-2 rounded-lg bg-red-50 hover:bg-red-100 text-red-700 border border-red-300 text-xs font-bold transition text-center" data-id="${esc(r.id)}">Delete</button>
               </div>
             </div>
           `;
@@ -2071,10 +2191,12 @@ function sheetToObjects(sheet) {
               <td class="py-2 px-3 text-right">${fmtNum(t.totalQty)} ${esc(t.primaryUnit)}</td>
               <td class="py-2 px-3 text-right font-bold text-slate-900">₹${fmtNum(t.grandTotal)}</td>
               <td class="py-2 px-3"><span class="px-2 py-0.5 rounded-full text-xs font-medium ${statusBadgeClass(r.status)}">${esc(r.status || 'Issued')}</span></td>
-              <td class="py-2 px-3 text-right whitespace-nowrap space-x-2">
-                <button type="button" class="btn-reg-load text-xs text-indigo-600 hover:underline font-semibold" data-id="${esc(r.id)}">Open</button>
-                <button type="button" class="btn-reg-dup text-xs text-slate-600 hover:underline" data-id="${esc(r.id)}">Clone</button>
-                <button type="button" class="btn-reg-del text-xs text-red-600 hover:underline" data-id="${esc(r.id)}">Delete</button>
+              <td class="py-2 px-3 text-right whitespace-nowrap">
+                <div class="inline-flex items-center gap-1.5">
+                  <button type="button" class="btn-reg-load px-2.5 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold shadow-2xs transition" data-id="${esc(r.id)}">Open</button>
+                  <button type="button" class="btn-reg-dup px-2.5 py-1 rounded-lg bg-sky-50 hover:bg-sky-100 text-sky-800 border border-sky-300 text-xs font-bold transition" data-id="${esc(r.id)}">Clone</button>
+                  <button type="button" class="btn-reg-del px-2.5 py-1 rounded-lg bg-red-50 hover:bg-red-100 text-red-700 border border-red-300 text-xs font-bold transition" data-id="${esc(r.id)}">Delete</button>
+                </div>
               </td>
             </tr>
           `;
@@ -2306,8 +2428,13 @@ function sheetToObjects(sheet) {
       }
 
       function exportRegisterCsv() {
+        const { filtered } = getFilteredRegister(false);
+        if (!filtered.length) {
+          showToast('No matching records to export.', true);
+          return;
+        }
         const headers = ['Doc_Type','Invoice_Challan_No','Date','Buyer_Name','Buyer_Address','Buyer_State','Buyer_Code','Buyer_GSTIN','Destination','Dispatched_Through','Total_Qty','Unit','Taxable_Value','CGST','SGST','IGST','Total_Tax','Rounding_Off','Grand_Total','Status'];
-        const rows = state.register.map(r => {
+        const rows = filtered.map(r => {
           const t = computeTotals(r);
           return [r.docType, r.invNo, r.date, r.buyerName, r.buyerAddr, r.buyerState, r.buyerCode, r.buyerGstin, r.destination, r.dispThrough, t.totalQty, t.primaryUnit, t.taxableTotal, t.cgstTotal, t.sgstTotal, t.igstTotal, t.totalTax, t.roundingOff, t.grandTotal, r.status];
         });
@@ -2319,7 +2446,10 @@ function sheetToObjects(sheet) {
         a.download = 'Buildtech_Invoice_Challan_Register.csv';
         a.click();
         URL.revokeObjectURL(url);
-        showToast('Downloaded CSV register.');
+        const isFiltered = filtered.length < state.register.length;
+        showToast(isFiltered
+          ? ('Downloaded filtered CSV (' + filtered.length + ' of ' + state.register.length + ' rows).')
+          : ('Downloaded CSV register (' + filtered.length + ' rows).'));
       }
 
       async function pushToGoogleSheets() {
@@ -2471,7 +2601,7 @@ function sheetToObjects(sheet) {
                 autoRound: true,
                 items: items.length ? items : [{ pkgs: '', title: 'CONCRETE PAVER BLOCKS', sub: '', hsn: '6810', qty: Number(inv.Total_Qty) || 0, unit: inv.Unit || 'Sq.Ft.', rate: 0, gstRate: 18 }]
               };
-            });
+            }).reverse();
           }
           persistState();
           renderDropdownsAndMasters();
@@ -2515,6 +2645,7 @@ function sheetToObjects(sheet) {
           document.querySelectorAll('.view-section').forEach(sec => sec.classList.add('hidden'));
           document.getElementById('view-' + target).classList.remove('hidden');
           if (target !== 'sheets') lockSheetsTab();
+          if (target !== 'masters') lockCompanySettings();
           if (target === 'editor') requestAnimationFrame(scalePreviewSheets);
           if ((target === 'register' || target === 'masters') && state.gsUrl && (Date.now() - lastPullTs > 10000)) {
             setSyncStatus('Syncing...', 'bg-amber-400 animate-pulse');
@@ -2907,6 +3038,17 @@ function sheetToObjects(sheet) {
 
         document.getElementById('reg-search').addEventListener('input', renderRegister);
         document.getElementById('reg-filter-type').addEventListener('change', renderRegister);
+        document.getElementById('reg-filter-party').addEventListener('change', renderRegister);
+        document.getElementById('reg-filter-from').addEventListener('change', renderRegister);
+        document.getElementById('reg-filter-to').addEventListener('change', renderRegister);
+        document.getElementById('btn-reg-clear-filters').addEventListener('click', () => {
+          document.getElementById('reg-search').value = '';
+          document.getElementById('reg-filter-type').value = 'ALL';
+          document.getElementById('reg-filter-party').value = 'ALL';
+          document.getElementById('reg-filter-from').value = '';
+          document.getElementById('reg-filter-to').value = '';
+          renderRegister();
+        });
         ['register-tbody', 'register-mobile-list'].forEach(listId => {
         document.getElementById(listId).addEventListener('click', (e) => {
           const id = e.target.getAttribute('data-id');
@@ -2933,16 +3075,36 @@ function sheetToObjects(sheet) {
             }
           } else if (e.target.classList.contains('btn-reg-del')) {
             const targetDoc = state.register.find(r => r.id === id);
-            state.register = state.register.filter(r => r.id !== id);
-            persistState();
-            renderRegister();
-            if (state.gsUrl && targetDoc && targetDoc.invNo) {
-              gsPost({ action: 'deleteInvoice', invNo: targetDoc.invNo }, 'Deleted ' + targetDoc.invNo + ' from app & Google Sheet.');
-            } else {
-              showToast('Deleted record from register.');
-            }
+            if (!targetDoc) return;
+            window.__pendingDeleteId = id;
+            const label = (targetDoc.docType || 'Document') + (targetDoc.invNo ? ' "' + targetDoc.invNo + '"' : '');
+            const party = targetDoc.buyerName ? ' (' + targetDoc.buyerName + ')' : '';
+            document.getElementById('delete-confirm-msg').textContent =
+              'Are you sure you want to delete ' + label + party + '? This will remove it from the Register' +
+              (state.gsUrl ? ' and Google Sheets.' : '.');
+            document.getElementById('delete-confirm-modal').classList.remove('hidden');
           }
         });
+        });
+
+        document.getElementById('btn-del-cancel').addEventListener('click', () => {
+          window.__pendingDeleteId = null;
+          document.getElementById('delete-confirm-modal').classList.add('hidden');
+        });
+        document.getElementById('btn-del-confirm').addEventListener('click', () => {
+          const delId = window.__pendingDeleteId;
+          window.__pendingDeleteId = null;
+          document.getElementById('delete-confirm-modal').classList.add('hidden');
+          if (!delId) return;
+          const targetDoc = state.register.find(r => r.id === delId);
+          state.register = state.register.filter(r => r.id !== delId);
+          persistState();
+          renderRegister();
+          if (state.gsUrl && targetDoc && targetDoc.invNo) {
+            gsPost({ action: 'deleteInvoice', invNo: targetDoc.invNo }, 'Deleted ' + targetDoc.invNo + ' from app & Google Sheet.');
+          } else {
+            showToast('Deleted record from register.');
+          }
         });
 
         document.getElementById('btn-add-client').addEventListener('click', () => {
@@ -2956,6 +3118,39 @@ function sheetToObjects(sheet) {
           document.getElementById('clients-form-box').classList.remove('hidden');
         });
         document.getElementById('btn-cancel-client').addEventListener('click', () => document.getElementById('clients-form-box').classList.add('hidden'));
+        let pendingMasterAction = null;
+        function openMasterConfirm({ title, message, okLabel, danger, onConfirm }) {
+          pendingMasterAction = onConfirm;
+          const card = document.getElementById('master-confirm-card');
+          const icon = document.getElementById('master-confirm-icon');
+          const okBtn = document.getElementById('btn-mc-ok');
+          document.getElementById('master-confirm-title').textContent = title;
+          document.getElementById('master-confirm-msg').textContent = message;
+          okBtn.textContent = okLabel || 'Confirm';
+          if (danger) {
+            card.className = 'bg-white rounded-2xl shadow-2xl border border-red-200 max-w-sm w-full p-5 space-y-3';
+            icon.className = 'w-9 h-9 rounded-full bg-red-100 text-red-700 flex items-center justify-center font-bold shrink-0';
+            icon.innerHTML = '&#128465;';
+            okBtn.className = 'px-4 py-1.5 text-xs bg-red-600 hover:bg-red-500 text-white font-bold rounded-lg shadow-xs';
+          } else {
+            card.className = 'bg-white rounded-2xl shadow-2xl border border-sky-200 max-w-sm w-full p-5 space-y-3';
+            icon.className = 'w-9 h-9 rounded-full bg-sky-100 text-sky-700 flex items-center justify-center font-bold shrink-0';
+            icon.textContent = '?';
+            okBtn.className = 'px-4 py-1.5 text-xs bg-indigo-600 hover:bg-indigo-500 text-white font-bold rounded-lg shadow-xs';
+          }
+          document.getElementById('master-confirm-modal').classList.remove('hidden');
+        }
+        document.getElementById('btn-mc-cancel').addEventListener('click', () => {
+          pendingMasterAction = null;
+          document.getElementById('master-confirm-modal').classList.add('hidden');
+        });
+        document.getElementById('btn-mc-ok').addEventListener('click', () => {
+          const fn = pendingMasterAction;
+          pendingMasterAction = null;
+          document.getElementById('master-confirm-modal').classList.add('hidden');
+          if (typeof fn === 'function') fn();
+        });
+
         document.getElementById('btn-save-client').addEventListener('click', () => {
           const name = document.getElementById('mc-name').value.trim();
           const addr = document.getElementById('mc-addr').value.trim();
@@ -2971,21 +3166,34 @@ function sheetToObjects(sheet) {
             destination: document.getElementById('mc-dest').value.trim(),
             paymentTerms: editIdx >= 0 && state.clients[editIdx] ? (state.clients[editIdx].paymentTerms || '') : ''
           };
+          const commitClient = () => {
+            if (editIdx >= 0) {
+              state.clients[editIdx] = clientObj;
+            } else {
+              state.clients.push(clientObj);
+            }
+            persistState();
+            renderDropdownsAndMasters();
+            document.getElementById('clients-form-box').classList.add('hidden');
+            if (state.gsUrl) {
+              gsPost({
+                action: 'upsertClient',
+                row: [clientObj.id, clientObj.name, clientObj.address, clientObj.state, clientObj.code, clientObj.gstin, clientObj.destination, clientObj.paymentTerms]
+              }, 'Client saved & synced to Google Sheets!');
+            } else {
+              showToast(editIdx >= 0 ? 'Client updated.' : 'Client added.');
+            }
+          };
           if (editIdx >= 0) {
-            state.clients[editIdx] = clientObj;
+            openMasterConfirm({
+              title: 'Update Client?',
+              message: 'Save changes to client "' + clientObj.name + '"' + (state.gsUrl ? ' and sync to Google Sheets?' : '?'),
+              okLabel: 'Yes, Update',
+              danger: false,
+              onConfirm: commitClient
+            });
           } else {
-            state.clients.push(clientObj);
-          }
-          persistState();
-          renderDropdownsAndMasters();
-          document.getElementById('clients-form-box').classList.add('hidden');
-          if (state.gsUrl) {
-            gsPost({
-              action: 'upsertClient',
-              row: [clientObj.id, clientObj.name, clientObj.address, clientObj.state, clientObj.code, clientObj.gstin, clientObj.destination, clientObj.paymentTerms]
-            }, 'Client saved & synced to Google Sheets!');
-          } else {
-            showToast(editIdx >= 0 ? 'Client updated.' : 'Client added.');
+            commitClient();
           }
         });
 
@@ -2993,12 +3201,23 @@ function sheetToObjects(sheet) {
           const idx = Number(e.target.getAttribute('data-idx'));
           if (e.target.classList.contains('btn-del-client')) {
             const removed = state.clients[idx];
-            state.clients.splice(idx, 1);
-            persistState();
-            renderDropdownsAndMasters();
-            if (state.gsUrl && removed) {
-              gsPost({ action: 'deleteClient', id: removed.id }, 'Deleted client from app & Google Sheet.');
-            }
+            if (!removed) return;
+            openMasterConfirm({
+              title: 'Delete Client?',
+              message: 'Are you sure you want to delete "' + (removed.name || 'this client') + '"' + (state.gsUrl ? ' from Clients Master and Google Sheets?' : '?'),
+              okLabel: 'Yes, Delete',
+              danger: true,
+              onConfirm: () => {
+                state.clients.splice(idx, 1);
+                persistState();
+                renderDropdownsAndMasters();
+                if (state.gsUrl) {
+                  gsPost({ action: 'deleteClient', id: removed.id }, 'Deleted client from app & Google Sheet.');
+                } else {
+                  showToast('Client deleted.');
+                }
+              }
+            });
           } else if (e.target.classList.contains('btn-edit-client')) {
             const c = state.clients[idx];
             if (c) {
@@ -3052,21 +3271,34 @@ function sheetToObjects(sheet) {
             rate: parseFloat(document.getElementById('mp-rate').value) || 0,
             gst: parseFloat(document.getElementById('mp-gst').value) || 18
           };
+          const commitProduct = () => {
+            if (editIdx >= 0) {
+              state.products[editIdx] = prodObj;
+            } else {
+              state.products.push(prodObj);
+            }
+            persistState();
+            renderDropdownsAndMasters();
+            document.getElementById('products-form-box').classList.add('hidden');
+            if (state.gsUrl) {
+              gsPost({
+                action: 'upsertProduct',
+                row: [prodObj.id, prodObj.title, prodObj.sub, prodObj.hsn, prodObj.unit, prodObj.rate, prodObj.gst]
+              }, 'Item saved & synced to Google Sheets!');
+            } else {
+              showToast(editIdx >= 0 ? 'Item updated.' : 'Item added.');
+            }
+          };
           if (editIdx >= 0) {
-            state.products[editIdx] = prodObj;
+            openMasterConfirm({
+              title: 'Update Item?',
+              message: 'Save changes to item "' + prodObj.title + (prodObj.sub ? ' - ' + prodObj.sub : '') + '"' + (state.gsUrl ? ' and sync to Google Sheets?' : '?'),
+              okLabel: 'Yes, Update',
+              danger: false,
+              onConfirm: commitProduct
+            });
           } else {
-            state.products.push(prodObj);
-          }
-          persistState();
-          renderDropdownsAndMasters();
-          document.getElementById('products-form-box').classList.add('hidden');
-          if (state.gsUrl) {
-            gsPost({
-              action: 'upsertProduct',
-              row: [prodObj.id, prodObj.title, prodObj.sub, prodObj.hsn, prodObj.unit, prodObj.rate, prodObj.gst]
-            }, 'Item saved & synced to Google Sheets!');
-          } else {
-            showToast(editIdx >= 0 ? 'Item updated.' : 'Item added.');
+            commitProduct();
           }
         });
 
@@ -3074,12 +3306,23 @@ function sheetToObjects(sheet) {
           const idx = Number(e.target.getAttribute('data-idx'));
           if (e.target.classList.contains('btn-del-product')) {
             const removed = state.products[idx];
-            state.products.splice(idx, 1);
-            persistState();
-            renderDropdownsAndMasters();
-            if (state.gsUrl && removed) {
-              gsPost({ action: 'deleteProduct', id: removed.id }, 'Deleted item from app & Google Sheet.');
-            }
+            if (!removed) return;
+            openMasterConfirm({
+              title: 'Delete Item?',
+              message: 'Are you sure you want to delete "' + (removed.title || 'this item') + (removed.sub ? ' - ' + removed.sub : '') + '"' + (state.gsUrl ? ' from Items Master and Google Sheets?' : '?'),
+              okLabel: 'Yes, Delete',
+              danger: true,
+              onConfirm: () => {
+                state.products.splice(idx, 1);
+                persistState();
+                renderDropdownsAndMasters();
+                if (state.gsUrl) {
+                  gsPost({ action: 'deleteProduct', id: removed.id }, 'Deleted item from app & Google Sheet.');
+                } else {
+                  showToast('Item deleted.');
+                }
+              }
+            });
           } else if (e.target.classList.contains('btn-edit-product')) {
             const p = state.products[idx];
             if (p) {
@@ -3095,31 +3338,103 @@ function sheetToObjects(sheet) {
           }
         });
 
-        document.getElementById('btn-save-company').addEventListener('click', () => {
-          state.company.name = document.getElementById('cs-name').value;
-          state.company.address = document.getElementById('cs-addr').value;
-          state.company.msme = document.getElementById('cs-msme').value;
-          state.company.gstin = document.getElementById('cs-gstin').value;
-          state.company.pan = document.getElementById('cs-pan').value;
-          state.company.state = document.getElementById('cs-state').value;
-          state.company.code = document.getElementById('cs-code').value;
-          state.company.email = document.getElementById('cs-email').value;
-          state.company.bankHolder = document.getElementById('cs-bank-holder').value;
-          state.company.bankName = document.getElementById('cs-bank-name').value;
-          state.company.bankAc = document.getElementById('cs-bank-ac').value;
-          state.company.bankIfsc = document.getElementById('cs-bank-ifsc').value;
-          state.company.jurisdiction = document.getElementById('cs-jurisdiction').value;
-          persistState();
-          renderPreview();
-          if (state.gsUrl) {
-            const co = state.company;
-            gsPost({
-              action: 'upsertCompany',
-              row: [co.unitId || 'BE-NAVSARI', co.name, co.address, co.msme, co.gstin, co.pan, co.state, co.code, co.email, co.bankHolder, co.bankName, co.bankAc, co.bankIfsc, co.jurisdiction]
-            }, 'Company settings updated & synced to Google Sheets!');
-          } else {
-            showToast('Company & Bank settings updated.');
+        function lockCompanySettings() {
+          const grid = document.getElementById('company-fields-grid');
+          if (!grid) return;
+          grid.querySelectorAll('input').forEach(inp => {
+            inp.disabled = true;
+            inp.classList.add('bg-slate-100', 'text-slate-600', 'cursor-not-allowed');
+            inp.classList.remove('bg-white');
+          });
+          document.getElementById('btn-unlock-company').classList.remove('hidden');
+          document.getElementById('btn-lock-company').classList.add('hidden');
+          document.getElementById('btn-save-company').classList.add('hidden');
+          document.getElementById('company-lock-hint').innerHTML = '&#128274; Locked &mdash; unlock with passcode to edit';
+        }
+
+        function unlockCompanySettings() {
+          const grid = document.getElementById('company-fields-grid');
+          if (!grid) return;
+          grid.querySelectorAll('input').forEach(inp => {
+            inp.disabled = false;
+            inp.classList.remove('bg-slate-100', 'text-slate-600', 'cursor-not-allowed');
+            inp.classList.add('bg-white');
+          });
+          document.getElementById('btn-unlock-company').classList.add('hidden');
+          document.getElementById('btn-lock-company').classList.remove('hidden');
+          document.getElementById('btn-save-company').classList.remove('hidden');
+          document.getElementById('company-lock-hint').textContent = 'Unlocked for editing • Printed on every Tax Invoice & Delivery Challan';
+        }
+
+        function openCompanyPasscodeModal() {
+          document.getElementById('company-gate-pin').value = '';
+          document.getElementById('company-passcode-modal').classList.remove('hidden');
+          setTimeout(() => document.getElementById('company-gate-pin').focus(), 50);
+        }
+
+        function tryUnlockCompany() {
+          const pin = document.getElementById('company-gate-pin').value.trim();
+          if (!pin) { showToast('Please enter your passcode.', true); return; }
+          if (state.gsKey && pin !== state.gsKey) {
+            showToast('Incorrect passcode.', true);
+            return;
           }
+          if (!state.gsKey) {
+            state.gsKey = pin;
+            document.getElementById('gs-passcode').value = pin;
+            persistState();
+          }
+          document.getElementById('company-passcode-modal').classList.add('hidden');
+          document.getElementById('company-gate-pin').value = '';
+          unlockCompanySettings();
+          showToast('Company settings unlocked.');
+        }
+
+        lockCompanySettings();
+        document.getElementById('btn-unlock-company').addEventListener('click', openCompanyPasscodeModal);
+        document.getElementById('btn-lock-company').addEventListener('click', lockCompanySettings);
+        document.getElementById('btn-close-company-modal').addEventListener('click', () => document.getElementById('company-passcode-modal').classList.add('hidden'));
+        document.getElementById('btn-cancel-company-modal').addEventListener('click', () => document.getElementById('company-passcode-modal').classList.add('hidden'));
+        document.getElementById('btn-unlock-company-confirm').addEventListener('click', tryUnlockCompany);
+        document.getElementById('company-gate-pin').addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') tryUnlockCompany();
+        });
+
+        document.getElementById('btn-save-company').addEventListener('click', () => {
+          const newName = document.getElementById('cs-name').value;
+          openMasterConfirm({
+            title: 'Update Company & Bank Settings?',
+            message: 'Update company and bank details for "' + (newName || 'this company') + '"' + (state.gsUrl ? ' and sync to Google Sheets? This affects all invoices and challans.' : '? This affects all invoices and challans.'),
+            okLabel: 'Yes, Update',
+            danger: false,
+            onConfirm: () => {
+              state.company.name = newName;
+              state.company.address = document.getElementById('cs-addr').value;
+              state.company.msme = document.getElementById('cs-msme').value;
+              state.company.gstin = document.getElementById('cs-gstin').value;
+              state.company.pan = document.getElementById('cs-pan').value;
+              state.company.state = document.getElementById('cs-state').value;
+              state.company.code = document.getElementById('cs-code').value;
+              state.company.email = document.getElementById('cs-email').value;
+              state.company.bankHolder = document.getElementById('cs-bank-holder').value;
+              state.company.bankName = document.getElementById('cs-bank-name').value;
+              state.company.bankAc = document.getElementById('cs-bank-ac').value;
+              state.company.bankIfsc = document.getElementById('cs-bank-ifsc').value;
+              state.company.jurisdiction = document.getElementById('cs-jurisdiction').value;
+              persistState();
+              renderPreview();
+              lockCompanySettings();
+              if (state.gsUrl) {
+                const co = state.company;
+                gsPost({
+                  action: 'upsertCompany',
+                  row: [co.unitId || 'BE-NAVSARI', co.name, co.address, co.msme, co.gstin, co.pan, co.state, co.code, co.email, co.bankHolder, co.bankName, co.bankAc, co.bankIfsc, co.jurisdiction]
+                }, 'Company settings updated & synced to Google Sheets!');
+              } else {
+                showToast('Company & Bank settings updated.');
+              }
+            }
+          });
         });
 
         function saveGsUrl(shouldPull) {
