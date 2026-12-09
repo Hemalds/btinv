@@ -228,13 +228,13 @@
       vertical-align: middle;
     }
 
-    .tally-hsn-table th:last-child,
-    .tally-hsn-table td:last-child {
+    .tally-hsn-table thead tr:first-child th:last-child,
+    .tally-hsn-table tbody td:last-child {
       border-right: none;
     }
 
     .tally-footer-section {
-      padding: 6px 7px 0 7px;
+      padding: 0;
       flex-shrink: 0;
     }
 
@@ -243,6 +243,8 @@
       border-left: 1px solid #000;
       padding: 5px 8px 8px 8px;
       min-height: 54px;
+      width: 100%;
+      box-sizing: border-box;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -473,23 +475,28 @@
         <div id="editor-form-pane" class="no-print xl:col-span-5 space-y-4 bg-white p-4 sm:p-5 rounded-xl border border-slate-200 shadow-sm">
 
           <!-- Document Type & Copies -->
-          <div class="pb-3 border-b border-slate-200">
-            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-              <h2 class="text-sm font-bold uppercase tracking-wider text-slate-700">Document Setup</h2>
-              <span id="editing-badge" class="text-xs px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 font-medium">New Entry</span>
+          <div class="p-3.5 rounded-xl bg-indigo-50/80 border-2 border-indigo-300 shadow-xs space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h2 class="text-sm font-extrabold uppercase tracking-wider text-indigo-900">Document Setup</h2>
+              <span id="editing-badge" class="text-xs px-2.5 py-0.5 rounded-full bg-white border border-indigo-200 text-indigo-700 font-bold shadow-2xs">New Entry</span>
             </div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div>
-                <label class="block text-xs font-semibold text-slate-600 mb-1" for="f-doc-type">Document Type</label>
-                <select id="f-doc-type" class="w-full px-2.5 py-1.5 text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500">
-                  <option value="Tax Invoice">Tax Invoice</option>
-                  <option value="Invoice-cum-Challan">Invoice-cum-Challan</option>
-                  <option value="Delivery Challan">Delivery Challan</option>
-                </select>
+            <div>
+              <span class="block text-[11px] font-bold uppercase tracking-wide text-indigo-900 mb-1.5">Document Type</span>
+              <div id="doc-type-tabs" class="grid grid-cols-3 gap-1.5 bg-indigo-200/70 p-1 rounded-xl border border-indigo-300">
+                <button type="button" data-doc-type="Tax Invoice" class="doc-type-tab py-2 px-1.5 rounded-lg text-xs font-bold transition shadow-sm bg-indigo-600 text-white text-center leading-tight">Tax Invoice</button>
+                <button type="button" data-doc-type="Invoice-cum-Challan" class="doc-type-tab py-2 px-1.5 rounded-lg text-xs font-bold transition bg-white text-slate-700 hover:bg-indigo-50 border border-indigo-200 text-center leading-tight">Invoice + Challan</button>
+                <button type="button" data-doc-type="Delivery Challan" class="doc-type-tab py-2 px-1.5 rounded-lg text-xs font-bold transition bg-white text-slate-700 hover:bg-indigo-50 border border-indigo-200 text-center leading-tight">Delivery Challan</button>
               </div>
+              <select id="f-doc-type" class="hidden" aria-hidden="true">
+                <option value="Tax Invoice">Tax Invoice</option>
+                <option value="Invoice-cum-Challan">Invoice-cum-Challan</option>
+                <option value="Delivery Challan">Delivery Challan</option>
+              </select>
+            </div>
+            <div class="space-y-3">
               <div>
-                <label class="block text-xs font-semibold text-slate-600 mb-1" for="f-gst-mode">GST &amp; Pricing Mode</label>
-                <select id="f-gst-mode" class="w-full px-2.5 py-1.5 text-sm border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500">
+                <label class="block text-[11px] font-bold uppercase tracking-wide text-indigo-900 mb-1" for="f-gst-mode">GST &amp; Pricing Mode</label>
+                <select id="f-gst-mode" class="w-full px-2.5 py-2 text-sm font-medium bg-white border border-indigo-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500">
                   <optgroup label="CGST + SGST (Rate Excl. GST)">
                     <option value="intra-excl-18">CGST 9% + SGST 9% (18% Excl.)</option>
                     <option value="intra-excl-5">CGST 2.5% + SGST 2.5% (5% Excl.)</option>
@@ -521,107 +528,111 @@
               </div>
             </div>
 
-            <div class="mt-3 flex flex-wrap items-center gap-4 text-xs text-slate-700">
-              <span class="font-semibold text-slate-600">Print Copies:</span>
-              <label class="inline-flex items-center gap-1.5 cursor-pointer">
-                <input type="checkbox" id="c-orig" checked class="rounded text-indigo-600" /> Original (Recipient)
-              </label>
-              <label class="inline-flex items-center gap-1.5 cursor-pointer">
-                <input type="checkbox" id="c-dup" checked class="rounded text-indigo-600" /> Duplicate (Transporter)
-              </label>
-              <label class="inline-flex items-center gap-1.5 cursor-pointer">
-                <input type="checkbox" id="c-trip" class="rounded text-indigo-600" /> Triplicate (Supplier)
-              </label>
+            <div>
+              <span class="block text-[11px] font-bold uppercase tracking-wide text-indigo-900 mb-1.5">Print Copies</span>
+              <div class="flex flex-wrap items-center gap-2 text-xs text-slate-800">
+                <label class="inline-flex items-center gap-1.5 cursor-pointer bg-white border border-indigo-200 px-2.5 py-1.5 rounded-lg font-medium shadow-2xs">
+                  <input type="checkbox" id="c-orig" checked class="rounded text-indigo-600" /> Original (Recipient)
+                </label>
+                <label class="inline-flex items-center gap-1.5 cursor-pointer bg-white border border-indigo-200 px-2.5 py-1.5 rounded-lg font-medium shadow-2xs">
+                  <input type="checkbox" id="c-dup" checked class="rounded text-indigo-600" /> Duplicate (Transporter)
+                </label>
+                <label class="inline-flex items-center gap-1.5 cursor-pointer bg-white border border-indigo-200 px-2.5 py-1.5 rounded-lg font-medium shadow-2xs">
+                  <input type="checkbox" id="c-trip" class="rounded text-indigo-600" /> Triplicate (Supplier)
+                </label>
+              </div>
             </div>
           </div>
 
           <!-- Invoice / Challan Header Fields -->
-          <div class="pb-3 border-b border-slate-200">
-            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-700 mb-2.5">Invoice / Challan Details</h3>
-            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+          <div class="p-3.5 rounded-xl bg-sky-50/80 border-2 border-sky-300 shadow-xs space-y-3">
+            <h3 class="text-sm font-extrabold uppercase tracking-wider text-sky-900">Invoice / Challan Details</h3>
+            <div class="p-2.5 rounded-xl bg-white border-2 border-sky-200 shadow-2xs grid grid-cols-1 sm:grid-cols-3 gap-2.5">
               <div>
-                <label class="block text-xs font-medium text-slate-600 mb-1" for="f-inv-no">Invoice / Challan No.</label>
-                <input type="text" id="f-inv-no" class="w-full px-2.5 py-1.5 text-sm border border-slate-300 rounded-lg font-semibold" />
+                <label class="block text-[11px] font-bold uppercase tracking-wide text-sky-900 mb-1" for="f-inv-no">Invoice / Challan No.</label>
+                <input type="text" id="f-inv-no" class="w-full px-2.5 py-2 text-sm border border-sky-300 rounded-lg font-bold text-slate-900 bg-sky-50/30 focus:bg-white focus:ring-2 focus:ring-sky-500" />
                 <div id="dup-no-hint" class="hidden text-[11px] font-bold text-amber-800 bg-amber-100 border border-amber-300 rounded px-2 py-0.5 mt-1">&#9888; Already in Register</div>
               </div>
               <div>
-                <label class="block text-xs font-medium text-slate-600 mb-1" for="f-date">Dated</label>
-                <input type="date" id="f-date" class="w-full px-2.5 py-1.5 text-sm border border-slate-300 rounded-lg" />
+                <label class="block text-[11px] font-bold uppercase tracking-wide text-sky-900 mb-1" for="f-date">Dated</label>
+                <input type="date" id="f-date" class="w-full px-2.5 py-2 text-sm border border-sky-300 rounded-lg font-semibold text-slate-900 bg-sky-50/30 focus:bg-white focus:ring-2 focus:ring-sky-500" />
               </div>
               <div>
-                <label class="block text-xs font-medium text-slate-600 mb-1" for="f-status">Status</label>
-                <select id="f-status" class="w-full px-2.5 py-1.5 text-sm border border-slate-300 rounded-lg">
+                <label class="block text-[11px] font-bold uppercase tracking-wide text-sky-900 mb-1" for="f-status">Status</label>
+                <select id="f-status" class="w-full px-2.5 py-2 text-sm border border-sky-300 rounded-lg font-semibold text-slate-900 bg-sky-50/30 focus:bg-white focus:ring-2 focus:ring-sky-500">
                   <option value="Issued">Issued</option>
                   <option value="Paid">Paid</option>
                   <option value="Challan Only">Challan Only</option>
                   <option value="Draft">Draft</option>
+                  <option value="Cancelled">Cancelled</option>
                 </select>
               </div>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
               <div>
-                <label class="block text-xs font-medium text-slate-600 mb-1" for="f-del-note">Delivery Note</label>
-                <input type="text" id="f-del-note" class="w-full px-2.5 py-1.5 text-sm border border-slate-300 rounded-lg" />
+                <label class="block text-xs font-semibold text-slate-700 mb-1" for="f-del-note">Delivery Note</label>
+                <input type="text" id="f-del-note" class="w-full px-2.5 py-1.5 text-sm bg-white border border-slate-300 rounded-lg" />
               </div>
               <div>
-                <label class="block text-xs font-medium text-slate-600 mb-1" for="f-pay-terms">Mode/Terms of Payment</label>
-                <input type="text" id="f-pay-terms" class="w-full px-2.5 py-1.5 text-sm border border-slate-300 rounded-lg" />
+                <label class="block text-xs font-semibold text-slate-700 mb-1" for="f-pay-terms">Mode/Terms of Payment</label>
+                <input type="text" id="f-pay-terms" class="w-full px-2.5 py-1.5 text-sm bg-white border border-slate-300 rounded-lg" />
               </div>
               <div>
-                <label class="block text-xs font-medium text-slate-600 mb-1" for="f-del-note-date">Delivery Note Date</label>
-                <input type="text" id="f-del-note-date" class="w-full px-2.5 py-1.5 text-sm border border-slate-300 rounded-lg" />
+                <label class="block text-xs font-semibold text-slate-700 mb-1" for="f-del-note-date">Delivery Note Date</label>
+                <input type="text" id="f-del-note-date" class="w-full px-2.5 py-1.5 text-sm bg-white border border-slate-300 rounded-lg" />
               </div>
               <div>
-                <label class="block text-xs font-medium text-slate-600 mb-1" for="f-ref-no">Reference No. &amp; Date</label>
-                <input type="text" id="f-ref-no" class="w-full px-2.5 py-1.5 text-sm border border-slate-300 rounded-lg" />
+                <label class="block text-xs font-semibold text-slate-700 mb-1" for="f-ref-no">Reference No. &amp; Date</label>
+                <input type="text" id="f-ref-no" class="w-full px-2.5 py-1.5 text-sm bg-white border border-slate-300 rounded-lg" />
               </div>
               <div>
-                <label class="block text-xs font-medium text-slate-600 mb-1" for="f-other-ref">Other References</label>
-                <input type="text" id="f-other-ref" class="w-full px-2.5 py-1.5 text-sm border border-slate-300 rounded-lg" />
+                <label class="block text-xs font-semibold text-slate-700 mb-1" for="f-other-ref">Other References</label>
+                <input type="text" id="f-other-ref" class="w-full px-2.5 py-1.5 text-sm bg-white border border-slate-300 rounded-lg" />
               </div>
               <div>
-                <label class="block text-xs font-medium text-slate-600 mb-1" for="f-order-no">Buyer's Order No.</label>
-                <input type="text" id="f-order-no" class="w-full px-2.5 py-1.5 text-sm border border-slate-300 rounded-lg" />
+                <label class="block text-xs font-semibold text-slate-700 mb-1" for="f-order-no">Buyer's Order No.</label>
+                <input type="text" id="f-order-no" class="w-full px-2.5 py-1.5 text-sm bg-white border border-slate-300 rounded-lg" />
               </div>
               <div>
-                <label class="block text-xs font-medium text-slate-600 mb-1" for="f-order-date">Order Dated</label>
-                <input type="text" id="f-order-date" class="w-full px-2.5 py-1.5 text-sm border border-slate-300 rounded-lg" />
+                <label class="block text-xs font-semibold text-slate-700 mb-1" for="f-order-date">Order Dated</label>
+                <input type="text" id="f-order-date" class="w-full px-2.5 py-1.5 text-sm bg-white border border-slate-300 rounded-lg" />
               </div>
               <div>
-                <label class="block text-xs font-medium text-slate-600 mb-1" for="f-disp-doc">Dispatch Doc No.</label>
-                <input type="text" id="f-disp-doc" class="w-full px-2.5 py-1.5 text-sm border border-slate-300 rounded-lg" />
+                <label class="block text-xs font-semibold text-slate-700 mb-1" for="f-disp-doc">Dispatch Doc No.</label>
+                <input type="text" id="f-disp-doc" class="w-full px-2.5 py-1.5 text-sm bg-white border border-slate-300 rounded-lg" />
               </div>
               <div>
-                <label class="block text-xs font-medium text-slate-600 mb-1" for="f-disp-through">Dispatched through</label>
-                <input type="text" id="f-disp-through" placeholder="e.g. GJ-21-XX-1234" class="w-full px-2.5 py-1.5 text-sm border border-slate-300 rounded-lg" />
+                <label class="block text-xs font-semibold text-slate-700 mb-1" for="f-disp-through">Dispatched through</label>
+                <input type="text" id="f-disp-through" placeholder="e.g. GJ-21-XX-1234" class="w-full px-2.5 py-1.5 text-sm bg-white border border-slate-300 rounded-lg" />
               </div>
               <div>
-                <label class="block text-xs font-medium text-slate-600 mb-1" for="f-dest">Destination</label>
-                <input type="text" id="f-dest" class="w-full px-2.5 py-1.5 text-sm border border-slate-300 rounded-lg" />
+                <label class="block text-xs font-semibold text-slate-700 mb-1" for="f-dest">Destination</label>
+                <input type="text" id="f-dest" class="w-full px-2.5 py-1.5 text-sm bg-white border border-slate-300 rounded-lg" />
               </div>
               <div class="col-span-2">
-                <label class="block text-xs font-medium text-slate-600 mb-1" for="f-terms-del">Terms of Delivery</label>
-                <input type="text" id="f-terms-del" class="w-full px-2.5 py-1.5 text-sm border border-slate-300 rounded-lg" />
+                <label class="block text-xs font-semibold text-slate-700 mb-1" for="f-terms-del">Terms of Delivery</label>
+                <input type="text" id="f-terms-del" class="w-full px-2.5 py-1.5 text-sm bg-white border border-slate-300 rounded-lg" />
               </div>
             </div>
           </div>
 
           <!-- Buyer & Consignee -->
-          <div class="pb-3 border-b border-slate-200">
-            <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
-              <h3 class="text-xs font-bold uppercase tracking-wider text-slate-700">Buyer &amp; Consignee</h3>
-              <div class="relative w-56 sm:w-64">
-                <input type="text" id="f-client-search" autocomplete="off" placeholder="Search saved client..." class="w-full px-2.5 py-1 text-xs border border-slate-300 rounded-md bg-slate-50 focus:bg-white focus:ring-2 focus:ring-indigo-500" />
-                <div id="f-client-dropdown" class="hidden absolute right-0 left-0 mt-1 max-h-56 overflow-y-auto bg-white border border-slate-300 rounded-lg shadow-lg z-20 divide-y divide-slate-100"></div>
-              </div>
+          <div class="p-3.5 rounded-xl bg-amber-50/70 border-2 border-amber-300 shadow-xs space-y-3">
+            <h3 class="text-sm font-extrabold uppercase tracking-wider text-amber-900">Buyer &amp; Consignee</h3>
+            <div class="relative p-2.5 rounded-xl bg-white border-2 border-amber-300 shadow-2xs">
+              <label class="block text-[11px] font-bold uppercase tracking-wide text-amber-900 mb-1" for="f-client-search">&#128269; Pick Buyer from Saved List</label>
+              <input type="text" id="f-client-search" autocomplete="off" placeholder="Tap or type buyer name, city, GSTIN..." class="w-full px-3 py-2 text-sm font-medium border border-amber-300 rounded-lg bg-amber-50/30 text-slate-900 placeholder-slate-400 focus:bg-white focus:ring-2 focus:ring-amber-500 focus:border-amber-500" />
+              <div id="f-client-dropdown" class="hidden absolute right-2.5 left-2.5 mt-1 max-h-60 overflow-y-auto bg-white border-2 border-amber-300 rounded-xl shadow-xl z-20 divide-y divide-slate-100"></div>
             </div>
 
             <div class="space-y-2.5">
               <div>
-                <label class="block text-xs font-medium text-slate-600 mb-1" for="f-buyer-name">Buyer (Bill to) Name</label>
-                <input type="text" id="f-buyer-name" class="w-full px-2.5 py-1.5 text-sm border border-slate-300 rounded-lg font-medium" />
+                <label class="block text-xs font-semibold text-slate-700 mb-1" for="f-buyer-name">Buyer (Bill to) Name</label>
+                <input type="text" id="f-buyer-name" class="w-full px-2.5 py-1.5 text-sm bg-white border border-slate-300 rounded-lg font-medium" />
               </div>
               <div>
-                <label class="block text-xs font-medium text-slate-600 mb-1" for="f-buyer-addr">Buyer Address</label>
-                <textarea id="f-buyer-addr" rows="2" class="w-full px-2.5 py-1.5 text-sm border border-slate-300 rounded-lg"></textarea>
+                <label class="block text-xs font-semibold text-slate-700 mb-1" for="f-buyer-addr">Buyer Address</label>
+                <textarea id="f-buyer-addr" rows="2" class="w-full px-2.5 py-1.5 text-sm bg-white border border-slate-300 rounded-lg"></textarea>
               </div>
               <div class="grid grid-cols-3 gap-2">
                 <div>
@@ -680,14 +691,15 @@
           </div>
 
           <!-- Line Items -->
-          <div class="pb-3 border-b border-slate-200">
-            <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
-              <h3 class="text-xs font-bold uppercase tracking-wider text-slate-700">Goods / Line Items</h3>
-              <div class="flex items-center gap-2">
-                <select id="f-product-preset" class="px-2 py-1 text-xs border border-slate-300 rounded-md bg-slate-50">
-                  <option value="">+ Quick Add Item</option>
+          <div class="p-3.5 rounded-xl bg-emerald-50/70 border-2 border-emerald-300 shadow-xs space-y-3">
+            <h3 class="text-sm font-extrabold uppercase tracking-wider text-emerald-900">Goods / Line Items</h3>
+            <div class="p-2.5 rounded-xl bg-white border-2 border-emerald-300 shadow-2xs space-y-2">
+              <label class="block text-[11px] font-bold uppercase tracking-wide text-emerald-900" for="f-product-preset">+ Add Item from Saved List</label>
+              <div class="flex flex-wrap items-center gap-2">
+                <select id="f-product-preset" class="flex-1 min-w-[180px] px-3 py-2 text-sm font-semibold border border-emerald-300 rounded-lg bg-emerald-50/30 text-slate-900 focus:bg-white focus:ring-2 focus:ring-emerald-500">
+                  <option value="">-- Select Saved Item to Add --</option>
                 </select>
-                <button type="button" id="btn-add-item" class="px-2.5 py-1 rounded-md bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-semibold transition">+ Blank Row</button>
+                <button type="button" id="btn-add-item" class="px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-white text-xs font-semibold transition shrink-0">+ Blank Row</button>
               </div>
             </div>
 
@@ -1051,18 +1063,7 @@
         consCode: '24',
         consGstin: '',
         autoRound: true,
-        items: [
-          {
-            pkgs: '',
-            title: '',
-            sub: '',
-            hsn: '6810',
-            qty: 0,
-            unit: 'Sq.Ft.',
-            rate: 0,
-            gstRate: 18
-          }
-        ]
+        items: []
       };
 
       const APPS_SCRIPT_TEMPLATE = `const SHEET_ID = '1hSpkjN0SvSo6IpdkSCt7OcnFsnu73bc2TKqsTp3J79k';
@@ -1745,8 +1746,8 @@ function sheetToObjects(sheet) {
 
               <!-- Footer: PAN, Bank, Declaration, Signature -->
               <div class="tally-footer-section">
-                <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;">
-                  <div style="width:48%;padding-top:14px;">
+                <div style="display:flex;justify-content:space-between;align-items:stretch;">
+                  <div style="width:50%;padding:14px 8px 6px 8px;box-sizing:border-box;">
                     <div style="margin-bottom:8px;">
                       <span>Company's PAN &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;: </span>
                       <strong>${esc(co.pan)}</strong>
@@ -1756,8 +1757,8 @@ function sheetToObjects(sheet) {
                       We declare that this invoice shows the actual price of the goods described and that all particulars are true and correct.
                     </div>
                   </div>
-                  <div style="width:50%;">
-                    <div style="margin-bottom:4px;">
+                  <div style="width:50%;display:flex;flex-direction:column;justify-content:space-between;box-sizing:border-box;">
+                    <div style="padding:6px 8px 4px 8px;">
                       <div style="font-size:10px;">Company's Bank Details</div>
                       <table style="width:100%;font-size:10px;border-collapse:collapse;">
                         <tr><td style="width:40%;">A/c Holder's Name</td><td>: <strong>${esc(co.bankHolder)}</strong></td></tr>
@@ -1826,11 +1827,15 @@ function sheetToObjects(sheet) {
 
       function renderItemsEditor() {
         const list = document.getElementById('items-editor-list');
+        if (!state.current.items.length) {
+          list.innerHTML = '<div class="p-4 text-center rounded-xl border border-dashed border-slate-300 bg-slate-50 text-xs text-slate-500">No items added yet. Select a saved item above or click <strong>+ Blank Row</strong>.</div>';
+          return;
+        }
         list.innerHTML = state.current.items.map((it, idx) => `
           <div class="p-3 rounded-lg bg-slate-50 border border-slate-200 space-y-2" data-item-idx="${idx}">
             <div class="flex items-center justify-between">
               <span class="text-xs font-bold text-slate-600">Item #${idx + 1}</span>
-              ${state.current.items.length > 1 ? `<button type="button" class="btn-remove-item text-xs text-red-600 hover:underline font-medium" data-idx="${idx}">Remove</button>` : ''}
+              <button type="button" class="btn-remove-item text-xs text-red-600 hover:underline font-medium" data-idx="${idx}">Remove</button>
             </div>
             <div class="grid grid-cols-12 gap-2">
               <div class="col-span-8">
@@ -1866,9 +1871,28 @@ function sheetToObjects(sheet) {
         `).join('');
       }
 
+      function statusBadgeClass(st) {
+        if (st === 'Paid') return 'bg-emerald-100 text-emerald-800';
+        if (st === 'Cancelled') return 'bg-red-100 text-red-800';
+        if (st === 'Draft') return 'bg-slate-200 text-slate-700';
+        if (st === 'Challan Only') return 'bg-indigo-100 text-indigo-800';
+        return 'bg-amber-100 text-amber-800';
+      }
+
+      function syncDocTypeTabs(val) {
+        const sel = document.getElementById('f-doc-type');
+        if (sel) sel.value = val;
+        document.querySelectorAll('.doc-type-tab').forEach(btn => {
+          const active = btn.dataset.docType === val;
+          btn.className = active
+            ? 'doc-type-tab py-2 px-1.5 rounded-lg text-xs font-bold transition shadow-sm bg-indigo-600 text-white text-center leading-tight'
+            : 'doc-type-tab py-2 px-1.5 rounded-lg text-xs font-bold transition bg-white text-slate-700 hover:bg-indigo-50 border border-indigo-200 text-center leading-tight';
+        });
+      }
+
       function populateFormFromCurrent() {
         const d = state.current;
-        document.getElementById('f-doc-type').value = d.docType || 'Tax Invoice';
+        syncDocTypeTabs(d.docType || 'Tax Invoice');
         let gm = d.gstMode || 'intra-excl-18';
         if (gm === 'intra-excl' || gm === 'intra-incl' || gm === 'inter-excl' || gm === 'inter-incl') gm += '-18';
         d.gstMode = gm;
@@ -1958,7 +1982,7 @@ function sheetToObjects(sheet) {
         if (csEl) renderClientPickerDropdown(csEl.value, 'f-cons-client-dropdown');
 
         const pp = document.getElementById('f-product-preset');
-        pp.innerHTML = '<option value="">+ Quick Add Item</option>' +
+        pp.innerHTML = '<option value="">-- Select Saved Item to Add --</option>' +
           state.products.map((p, i) => `<option value="${i}">${esc(p.title)}${p.sub ? " - " + esc(p.sub) : ""} (₹${p.rate})</option>`).join('');
 
         renderClientsMasterList();
@@ -2021,7 +2045,7 @@ function sheetToObjects(sheet) {
                 </div>
                 <div class="flex items-center gap-1.5 shrink-0">
                   <span class="font-bold text-sm text-slate-900">₹${fmtNum(t.grandTotal)}</span>
-                  <span class="px-1.5 py-0.5 rounded-full text-[10px] font-medium ${r.status === 'Paid' ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">${esc(r.status || 'Issued')}</span>
+                  <span class="px-1.5 py-0.5 rounded-full text-[10px] font-medium ${statusBadgeClass(r.status)}">${esc(r.status || 'Issued')}</span>
                 </div>
               </div>
               <div class="flex items-center justify-between gap-2 text-xs text-slate-600">
@@ -2046,7 +2070,7 @@ function sheetToObjects(sheet) {
               <td class="py-2 px-3"><div class="font-medium text-slate-800">${esc(r.buyerName)}</div>${r.destination ? `<div class="text-xs text-slate-500">${esc(r.destination)}</div>` : ''}</td>
               <td class="py-2 px-3 text-right">${fmtNum(t.totalQty)} ${esc(t.primaryUnit)}</td>
               <td class="py-2 px-3 text-right font-bold text-slate-900">₹${fmtNum(t.grandTotal)}</td>
-              <td class="py-2 px-3"><span class="px-2 py-0.5 rounded-full text-xs font-medium ${r.status === 'Paid' ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">${esc(r.status || 'Issued')}</span></td>
+              <td class="py-2 px-3"><span class="px-2 py-0.5 rounded-full text-xs font-medium ${statusBadgeClass(r.status)}">${esc(r.status || 'Issued')}</span></td>
               <td class="py-2 px-3 text-right whitespace-nowrap space-x-2">
                 <button type="button" class="btn-reg-load text-xs text-indigo-600 hover:underline font-semibold" data-id="${esc(r.id)}">Open</button>
                 <button type="button" class="btn-reg-dup text-xs text-slate-600 hover:underline" data-id="${esc(r.id)}">Clone</button>
@@ -2520,6 +2544,15 @@ function sheetToObjects(sheet) {
           requestAnimationFrame(scalePreviewSheets);
         });
 
+        document.querySelectorAll('.doc-type-tab').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const val = btn.dataset.docType;
+            state.current.docType = val;
+            syncDocTypeTabs(val);
+            renderPreview();
+          });
+        });
+
         const fieldMap = {
           'f-doc-type': 'docType',
           'f-gst-mode': 'gstMode',
@@ -2728,7 +2761,7 @@ function sheetToObjects(sheet) {
             buyerName: '', buyerAddr: '', buyerState: 'Gujarat', buyerCode: '24', buyerGstin: '',
             sameAsBuyer: true, consName: '', consAddr: '', consState: 'Gujarat', consCode: '24', consGstin: '',
             autoRound: true,
-            items: [{ pkgs: '', title: 'CONCRETE PAVER BLOCKS', sub: '', hsn: '6810', qty: 0, unit: 'Sq.Ft.', rate: 0, gstRate: 18 }]
+            items: []
           };
           populateFormFromCurrent();
           showToast('Started new blank document.');
